@@ -51,10 +51,24 @@ Then walk one order end to end:
 - **1 → 5** open a dine-in order. Point out it suggests the *smallest free table that
   fits* — "a party of two shouldn't take the eight-top a later group needs."
 - **2 → 1** add items.
-- **2 → 2** send to the kitchen. **6 → 4** show the rail.
-- **2 → 3** cook next ticket — "strict FIFO, the oldest ticket leaves first."
-- **2 → 5** serve, **2 → 6** take payment.
+- **2 → 2** send to the kitchen. **6 → 4** show the rail — **three** tickets now, because
+  the seeded data already had two waiting.
+- **2 → 3** cook next. **It will cook order 5003, not yours.** This is the best thirty
+  seconds in the demo — say:
+
+  > "Notice it didn't cook my order. There were already two tickets ahead of mine, and
+  > the rail is strict FIFO — the oldest ticket leaves first, regardless of who's
+  > watching. My order waits its turn."
+
+- **2 → 3** twice more to drain the rail. The third one is your order 5005, which is
+  now READY.
+- **2 → 5** serve 5005, **2 → 6** take payment (tip, method 2 = card, reference).
 - Show the table freed automatically: **6 → 1**.
+
+> **Do not skip the two extra cooks.** If you try to serve 5005 while it is still
+> behind the other tickets, the program correctly refuses with *"the order must be
+> READY before it can be served"*. That is the right behaviour, but it looks like a
+> failure if you weren't expecting it.
 
 Say while paying: *"Prep time is the slowest dish, not the sum — the line cooks in
 parallel."*
