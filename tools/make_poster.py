@@ -325,7 +325,7 @@ def build():
     ], width_chars=52)
     y += h + 34
 
-    h = 470
+    h = 455
     iy = panel(x3, y, COLW, h, "FUTURE DIRECTIONS AND LINKS", "a")
     iy = wrapped(x3 + 26, iy,
         "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range queries over order times; "
@@ -333,10 +333,11 @@ def build():
         "sales history. None of these exist in the submitted code.",
         54, size=22, leading=29, fill=INK)
     iy += 20
-    text(x3 + 26, iy, "GitHub", size=24, fill=INK, weight="700"); iy += 32
-    text(x3 + 26, iy, "github.com/Pranavxoxo/CSC6021-Restaurant-Manager", size=21, fill=ACCENT, family=MONO); iy += 42
-    text(x3 + 26, iy, "YouTube demo", size=24, fill=INK, weight="700"); iy += 32
-    text(x3 + 26, iy, "(link to be added)", size=21, fill=MUTED, family=MONO)
+    for label, value, colour in (
+            ("GitHub", "github.com/Pranavxoxo/CSC6021-Restaurant-Manager", ACCENT),
+            ("YouTube demo", "(link added after upload)", MUTED)):
+        text(x3 + 26, iy, label, size=23, fill=INK, weight="700"); iy += 29
+        text(x3 + 26, iy, value, size=20, fill=colour, family=MONO); iy += 36
 
     parts.append(f'<line x1="{MARGIN}" y1="{H-70}" x2="{W-MARGIN}" y2="{H-70}" stroke="{RULE}" stroke-width="1.5"/>')
     text(MARGIN, H - 34, "CSC-6021 Individual OOP Portfolio Project   |   C++17, no STL containers for domain data   |   "

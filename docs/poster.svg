@@ -249,7 +249,7 @@
 <text x="1646" y="2174" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Escalation on the kitchen rail is O(n) on purpose,</text>
 <text x="1646" y="2205" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">so the common dequeue stays O(1). A heap would</text>
 <text x="1646" y="2236" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">invert that trade.</text>
-<rect x="1594" y="2322" width="698" height="470" rx="14" fill="#eef4fb" stroke="#3f7bc0" stroke-width="2"/>
+<rect x="1594" y="2322" width="698" height="455" rx="14" fill="#eef4fb" stroke="#3f7bc0" stroke-width="2"/>
 <rect x="1594" y="2322" width="698" height="62" rx="14" fill="#3f7bc0"/>
 <rect x="1594" y="2362" width="698" height="22" fill="#3f7bc0"/>
 <text x="1618" y="2365" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">FUTURE DIRECTIONS AND LINKS</text>
@@ -258,9 +258,9 @@
 <text x="1620" y="2480" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">priority dispatch were needed; demand forecasting from</text>
 <text x="1620" y="2509" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">the stored sales history. None of these exist in the</text>
 <text x="1620" y="2538" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">submitted code.</text>
-<text x="1620" y="2587" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#172030" text-anchor="start">GitHub</text>
-<text x="1620" y="2619" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#1f5fa8" text-anchor="start">github.com/Pranavxoxo/CSC6021-Restaurant-Manager</text>
-<text x="1620" y="2661" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#172030" text-anchor="start">YouTube demo</text>
-<text x="1620" y="2693" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">(link to be added)</text>
+<text x="1620" y="2587" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="700" fill="#172030" text-anchor="start">GitHub</text>
+<text x="1620" y="2616" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="20" font-weight="400" fill="#1f5fa8" text-anchor="start">github.com/Pranavxoxo/CSC6021-Restaurant-Manager</text>
+<text x="1620" y="2652" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="700" fill="#172030" text-anchor="start">YouTube demo</text>
+<text x="1620" y="2681" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">(link added after upload)</text>
 <line x1="90" y1="3300" x2="2294" y2="3300" stroke="#c3ccd6" stroke-width="1.5"/>
 <text x="90" y="3336" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">CSC-6021 Individual OOP Portfolio Project   |   C++17, no STL containers for domain data   |   17 classes, 4 templated ADTs, ~5,600 lines</text></svg>
