@@ -1,0 +1,13 @@
+# build output
+build/
+bin/
+*.o
+
+# runtime data produced by the program
+data/*.csv
+data/*.log
+data/backup-*/
+data/test/
+
+# macOS
+.DS_Store
