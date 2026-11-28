@@ -25,6 +25,12 @@ array — is implemented from scratch and templated. No STL container holds doma
 ### Figure 2 - UML class diagram
 ![UML class diagram](docs/diagrams/02-class-uml.svg)
 
+### Slide deck
+[`docs/CSC6021-Restaurant-Manager.pptx`](docs/CSC6021-Restaurant-Manager.pptx) — thirteen
+slides supporting the in-class demonstration. Both UML figures appear in it as native
+PowerPoint shapes rather than images, and the poster layout is shown on its own slide.
+Regenerate with `tools/deck/build.js` (see `tools/deck/README.md`).
+
 ### Project poster
 [`docs/poster.svg`](docs/poster.svg) - A0 portrait, ACCA style.
 
