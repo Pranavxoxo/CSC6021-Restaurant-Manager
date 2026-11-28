@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2384 3370" width="2384" height="3370" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif"><rect width="2384" height="3370" fill="#ffffff"/>
+<rect x="0" y="0" width="2384" height="300" fill="#172030"/>
+<text x="90" y="118" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="76" font-weight="700" fill="#ffffff" text-anchor="start">Restaurant Table, Order &amp; Kitchen Queue Manager</text>
+<text x="90" y="176" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="32" font-weight="400" fill="#9fb3c8" text-anchor="start">A menu-driven C++ application built on four hand-written templated data structures</text>
+<text x="90" y="248" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="start">Pranav Anil Singh</text>
+<text x="470" y="248" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#9fb3c8" text-anchor="start">CSC-6021 Data Structures and Algorithms II   |   Instructor: Dr. Victor Govindaswamy</text>
+<text x="2294" y="248" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#9fb3c8" text-anchor="end">Concordia University Chicago</text>
+<rect x="90" y="360" width="698" height="582" rx="14" fill="#eef4fb" stroke="#3f7bc0" stroke-width="2"/>
+<rect x="90" y="360" width="698" height="62" rx="14" fill="#3f7bc0"/>
+<rect x="90" y="400" width="698" height="22" fill="#3f7bc0"/>
+<text x="114" y="403" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">ABSTRACT AND GOAL</text>
+<text x="116" y="460" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">A restaurant floor is three queues of different shapes</text>
+<text x="116" y="491" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">at once: parties waiting for a table, tickets waiting</text>
+<text x="116" y="522" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">on the kitchen rail, and orders waiting to be paid.</text>
+<text x="116" y="553" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">This application models all three in one menu-driven</text>
+<text x="116" y="584" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">C++ program.</text>
+<text x="116" y="629" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">The goal was not to use a library, but to build the</text>
+<text x="116" y="660" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">containers underneath it. Every structure holding</text>
+<text x="116" y="691" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">domain data - the kitchen queue, the undo stack, the</text>
+<text x="116" y="722" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">order index and the line-item list - is implemented</text>
+<text x="116" y="753" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">from scratch and templated. No STL container holds a</text>
+<text x="116" y="784" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">single domain object.</text>
+<text x="116" y="829" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">All demonstration data is synthetic. No real personal,</text>
+<text x="116" y="860" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">financial or payment information exists anywhere in</text>
+<text x="116" y="891" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">the project.</text>
+<rect x="90" y="976" width="698" height="752" rx="14" fill="#eef7f0" stroke="#4e9a63" stroke-width="2"/>
+<rect x="90" y="976" width="698" height="62" rx="14" fill="#4e9a63"/>
+<rect x="90" y="1016" width="698" height="22" fill="#4e9a63"/>
+<text x="114" y="1019" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">KEY OOP CONCEPTS</text>
+<circle cx="123" cy="1068" r="5" fill="#1f5fa8"/>
+<text x="142" y="1076" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Encapsulation - every data member is private;</text>
+<text x="142" y="1107" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">validating setters mean an invariant cannot be</text>
+<text x="142" y="1138" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">broken from outside.</text>
+<circle cx="123" cy="1173" r="5" fill="#1f5fa8"/>
+<text x="142" y="1181" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Inheritance and runtime polymorphism - MenuItem to</text>
+<text x="142" y="1212" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">FoodItem / BeverageItem / SpecialItem, Order to</text>
+<text x="142" y="1243" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">DineInOrder / TakeoutOrder. One call, different</text>
+<text x="142" y="1274" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">behaviour.</text>
+<circle cx="123" cy="1309" r="5" fill="#1f5fa8"/>
+<text x="142" y="1317" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Composition - Restaurant owns tables, orders, menu</text>
+<text x="142" y="1348" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">items, tickets and payments; destroying it destroys</text>
+<text x="142" y="1379" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">all of them.</text>
+<circle cx="123" cy="1414" r="5" fill="#1f5fa8"/>
+<text x="142" y="1422" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Rule of Three - the four containers own heap memory,</text>
+<text x="142" y="1453" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">so each implements destructor, copy constructor and</text>
+<text x="142" y="1484" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">copy assignment.</text>
+<circle cx="123" cy="1519" r="5" fill="#1f5fa8"/>
+<text x="142" y="1527" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Operator overloading - &lt;&lt;, ==, &lt;, +, +=, -, * and</text>
+<text x="142" y="1558" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">subscript, each where it reads naturally.</text>
+<circle cx="123" cy="1593" r="5" fill="#1f5fa8"/>
+<text x="142" y="1601" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Templates and cascading templates - HashMap&lt;int,</text>
+<text x="142" y="1632" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Stack&lt;string&gt;&gt; compiles and is exercised by the</text>
+<text x="142" y="1663" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">tests.</text>
+<rect x="90" y="1762" width="698" height="700" rx="14" fill="#fbf2e8" stroke="#c2862c" stroke-width="2"/>
+<rect x="90" y="1762" width="698" height="62" rx="14" fill="#c2862c"/>
+<rect x="90" y="1802" width="698" height="22" fill="#c2862c"/>
+<text x="114" y="1805" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">DATA STRUCTURES, AND WHY</text>
+<text x="116" y="1862" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#172030" text-anchor="start">Queue&lt;T&gt;</text>
+<text x="390" y="1862" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="600" fill="#1f5fa8" text-anchor="start">Kitchen rail</text>
+<text x="116" y="1894" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">Tickets cook in arrival order. Linked, so it can never</text>
+<text x="116" y="1923" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">report a false overflow. O(1) both ends.</text>
+<text x="116" y="1972" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#172030" text-anchor="start">Stack&lt;T&gt;</text>
+<text x="390" y="1972" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="600" fill="#1f5fa8" text-anchor="start">Undo history</text>
+<text x="116" y="2004" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">Only the newest action can be safely reversed - an</text>
+<text x="116" y="2033" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">older one may have been built on top. LIFO by</text>
+<text x="116" y="2062" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">definition.</text>
+<text x="116" y="2111" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#172030" text-anchor="start">HashMap&lt;K,V&gt;</text>
+<text x="390" y="2111" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="600" fill="#1f5fa8" text-anchor="start">Order lookup</text>
+<text x="116" y="2143" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">Orders are fetched by id constantly. Separate</text>
+<text x="116" y="2172" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">chaining, because deletion unlinks a node with no</text>
+<text x="116" y="2201" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">tombstones.</text>
+<text x="116" y="2250" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="26" font-weight="700" fill="#172030" text-anchor="start">ArrayList&lt;T&gt;</text>
+<text x="390" y="2250" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="600" fill="#1f5fa8" text-anchor="start">Lines, reports</text>
+<text x="116" y="2282" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">Contiguous and indexable, with a stable merge sort at</text>
+<text x="116" y="2311" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">O(n log n) for the ranked report.</text>
+<text x="116" y="2360" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">All four verified leak-free with leaks --atExit.</text>
+<rect x="842" y="360" width="698" height="782" rx="14" fill="#f4eef9" stroke="#8257a6" stroke-width="2"/>
+<rect x="842" y="360" width="698" height="62" rx="14" fill="#8257a6"/>
+<rect x="842" y="400" width="698" height="22" fill="#8257a6"/>
+<text x="866" y="403" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">ARCHITECTURE</text>
+<rect x="868" y="460" width="646" height="86" rx="9" fill="#ffffff" stroke="#3f7bc0" stroke-width="2.5"/>
+<text x="886" y="492" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#3f7bc0" text-anchor="start">PRESENTATION</text>
+<text x="886" y="518" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">main.cpp - 4 lines of wiring</text>
+<text x="886" y="542" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">MenuSystem - 10 submenus, all prompts</text>
+<path d="M 1191.0 546 L 1191.0 562" stroke="#50606f" stroke-width="2"/>
+<path d="M 1184.0 556 L 1191.0 564 L 1198.0 556" fill="none" stroke="#50606f" stroke-width="2"/>
+<rect x="868" y="566" width="646" height="86" rx="9" fill="#ffffff" stroke="#4e9a63" stroke-width="2.5"/>
+<text x="886" y="598" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#4e9a63" text-anchor="start">CONTROL</text>
+<text x="886" y="624" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">Restaurant - composition root,</text>
+<text x="886" y="648" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">the only owner of domain objects</text>
+<path d="M 1191.0 652 L 1191.0 668" stroke="#50606f" stroke-width="2"/>
+<path d="M 1184.0 662 L 1191.0 670 L 1198.0 662" fill="none" stroke="#50606f" stroke-width="2"/>
+<rect x="868" y="672" width="646" height="86" rx="9" fill="#ffffff" stroke="#c2862c" stroke-width="2.5"/>
+<text x="886" y="704" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#c2862c" text-anchor="start">DOMAIN</text>
+<text x="886" y="730" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">MenuItem(+3) Order(+2) Table</text>
+<text x="886" y="754" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">KitchenTicket Payment Money OrderLine</text>
+<path d="M 1191.0 758 L 1191.0 774" stroke="#50606f" stroke-width="2"/>
+<path d="M 1184.0 768 L 1191.0 776 L 1198.0 768" fill="none" stroke="#50606f" stroke-width="2"/>
+<rect x="868" y="778" width="646" height="86" rx="9" fill="#ffffff" stroke="#8257a6" stroke-width="2.5"/>
+<text x="886" y="810" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#8257a6" text-anchor="start">DATA STRUCTURES</text>
+<text x="886" y="836" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">Queue  Stack  HashMap  ArrayList</text>
+<text x="886" y="860" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">all templated, all Rule of Three</text>
+<path d="M 1191.0 864 L 1191.0 880" stroke="#50606f" stroke-width="2"/>
+<path d="M 1184.0 874 L 1191.0 882 L 1198.0 874" fill="none" stroke="#50606f" stroke-width="2"/>
+<rect x="868" y="884" width="646" height="86" rx="9" fill="#ffffff" stroke="#c25252" stroke-width="2.5"/>
+<text x="886" y="916" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="700" fill="#c25252" text-anchor="start">PERSISTENCE / PERF</text>
+<text x="886" y="942" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">Persistence - CSV save, load, backup</text>
+<text x="886" y="966" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">Benchmark - std::chrono measurements</text>
+<text x="868" y="998" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">Each layer depends only on the one beneath it.</text>
+<text x="868" y="1025" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">Restaurant never prints; MenuSystem never computes a</text>
+<text x="868" y="1052" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">total.</text>
+<rect x="842" y="1176" width="698" height="796" rx="14" fill="#eef4fb" stroke="#3f7bc0" stroke-width="2"/>
+<rect x="842" y="1176" width="698" height="62" rx="14" fill="#3f7bc0"/>
+<rect x="842" y="1216" width="698" height="22" fill="#3f7bc0"/>
+<text x="866" y="1219" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">PERSISTENCE AND ERROR HANDLING</text>
+<circle cx="875" cy="1268" r="5" fill="#1f5fa8"/>
+<text x="894" y="1276" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Five CSV files: meta, menu, tables, orders,</text>
+<text x="894" y="1307" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">payments. The format is documented in the README.</text>
+<circle cx="875" cy="1342" r="5" fill="#1f5fa8"/>
+<text x="894" y="1350" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Money is stored as an integer number of CENTS. A</text>
+<text x="894" y="1381" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">double cannot represent 0.10 exactly, so a bill</text>
+<text x="894" y="1412" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">summed in doubles drifts; cents reload to the exact</text>
+<text x="894" y="1443" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">same total.</text>
+<circle cx="875" cy="1478" r="5" fill="#1f5fa8"/>
+<text x="894" y="1486" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Lines are added to an order BEFORE its status is</text>
+<text x="894" y="1517" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">applied, because a PAID order rejects new items -</text>
+<text x="894" y="1548" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">the same guard that protects it at runtime.</text>
+<circle cx="875" cy="1583" r="5" fill="#1f5fa8"/>
+<text x="894" y="1591" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">A failed load CLEARS the restaurant rather than</text>
+<text x="894" y="1622" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">leaving half a file in memory, and names the file</text>
+<text x="894" y="1653" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">and line that failed.</text>
+<circle cx="875" cy="1688" r="5" fill="#1f5fa8"/>
+<text x="894" y="1696" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Every prompt reads a whole line and parses it, so a</text>
+<text x="894" y="1727" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">stray letter cannot leave the stream in a failed</text>
+<text x="894" y="1758" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">state and spin the menu forever.</text>
+<rect x="868" y="1805" width="646" height="128" rx="8" fill="#10151d"/>
+<text x="886" y="1835" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">!! menu.csv line 1 id: 'NOT_A_NUMBER'</text>
+<text x="886" y="1860" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">   is not a whole number</text>
+<text x="886" y="1885" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">-&gt; starting empty so nothing is</text>
+<text x="886" y="1910" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">   overwritten by accident</text>
+<rect x="842" y="2006" width="698" height="500" rx="14" fill="#eef7f0" stroke="#4e9a63" stroke-width="2"/>
+<rect x="842" y="2006" width="698" height="62" rx="14" fill="#4e9a63"/>
+<rect x="842" y="2046" width="698" height="22" fill="#4e9a63"/>
+<text x="866" y="2049" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">THE APPLICATION RUNNING</text>
+<rect x="868" y="2106" width="646" height="403" rx="8" fill="#10151d"/>
+<text x="886" y="2136" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">Order #5002  DINE-IN  table 12  party of 8</text>
+<text x="886" y="2161" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  server Andre  [PAID] (auto-gratuity applies)</text>
+<text x="886" y="2186" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">   8 x Chef Tasting Plate   $18.00   $144.00</text>
+<text x="886" y="2211" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  Subtotal                           $144.00</text>
+<text x="886" y="2236" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  Tax                                 $14.76</text>
+<text x="886" y="2261" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  Gratuity                            $25.92</text>
+<text x="886" y="2286" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  TOTAL                              $184.68</text>
+<text x="886" y="2311" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec"></text>
+<text x="886" y="2336" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">KITCHEN RAIL (2 waiting, FIFO)</text>
+<text x="886" y="2361" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  Ticket 9002  order #5003  P3  10m  [waiting]</text>
+<text x="886" y="2386" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  Ticket 9003  order #5004  P3   6m  [waiting]</text>
+<text x="886" y="2411" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec"></text>
+<text x="886" y="2436" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">ORDER HASH TABLE</text>
+<text x="886" y="2461" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  buckets 101   collisions 0</text>
+<text x="886" y="2486" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="19" fill="#d8e2ec">  longest chain 1   load factor 0.040</text>
+<rect x="1594" y="360" width="698" height="830" rx="14" fill="#fdeeee" stroke="#c25252" stroke-width="2"/>
+<rect x="1594" y="360" width="698" height="62" rx="14" fill="#c25252"/>
+<rect x="1594" y="400" width="698" height="22" fill="#c25252"/>
+<text x="1618" y="403" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">PERFORMANCE</text>
+<rect x="1620" y="460" width="646" height="440" rx="10" fill="#ffffff" stroke="#c3ccd6" stroke-width="1.5"/>
+<line x1="1730" y1="822.0" x2="2226" y2="822.0" stroke="#c3ccd6" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="1714" y="829.0" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#50606f" text-anchor="end">0.000</text>
+<line x1="1730" y1="755.5" x2="2226" y2="755.5" stroke="#c3ccd6" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="1714" y="762.5" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#50606f" text-anchor="end">0.004</text>
+<line x1="1730" y1="689.0" x2="2226" y2="689.0" stroke="#c3ccd6" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="1714" y="696.0" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#50606f" text-anchor="end">0.007</text>
+<line x1="1730" y1="622.5" x2="2226" y2="622.5" stroke="#c3ccd6" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="1714" y="629.5" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#50606f" text-anchor="end">0.011</text>
+<line x1="1730" y1="556.0" x2="2226" y2="556.0" stroke="#c3ccd6" stroke-width="1" stroke-dasharray="4 5"/>
+<text x="1714" y="563.0" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#50606f" text-anchor="end">0.015</text>
+<text x="1644" y="542" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="18" font-weight="400" fill="#50606f" text-anchor="start">elapsed (ms)</text>
+<rect x="1765.3813333333335" y="786.5333333333333" width="42.98666666666667" height="35.46666666666667" rx="4" fill="#3f7bc0"/>
+<text x="1786.8746666666668" y="774.5333333333333" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#50606f" text-anchor="middle">0.0020</text>
+<rect x="1816.9653333333335" y="791.8533333333334" width="42.98666666666667" height="30.146666666666665" rx="4" fill="#c25252"/>
+<text x="1838.4586666666669" y="779.8533333333334" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#50606f" text-anchor="middle">0.0017</text>
+<text x="1812.6666666666667" y="856" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#172030" text-anchor="middle">n = 250</text>
+<rect x="1930.7146666666667" y="786.5333333333333" width="42.98666666666667" height="35.46666666666667" rx="4" fill="#3f7bc0"/>
+<text x="1952.208" y="774.5333333333333" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#50606f" text-anchor="middle">0.0020</text>
+<rect x="1982.2986666666668" y="759.9333333333333" width="42.98666666666667" height="62.06666666666667" rx="4" fill="#c25252"/>
+<text x="2003.7920000000001" y="747.9333333333333" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#50606f" text-anchor="middle">0.0035</text>
+<text x="1978.0" y="856" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#172030" text-anchor="middle">n = 1000</text>
+<rect x="2096.048" y="782.9866666666667" width="42.98666666666667" height="39.013333333333335" rx="4" fill="#3f7bc0"/>
+<text x="2117.541333333333" y="770.9866666666667" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#50606f" text-anchor="middle">0.0022</text>
+<rect x="2147.6319999999996" y="556.0" width="42.98666666666667" height="266.0" rx="4" fill="#c25252"/>
+<text x="2169.125333333333" y="544.0" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="17" font-weight="400" fill="#50606f" text-anchor="middle">0.0150</text>
+<text x="2143.333333333333" y="856" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="600" fill="#172030" text-anchor="middle">n = 4000</text>
+<line x1="1730" y1="822" x2="2226" y2="822" stroke="#172030" stroke-width="2"/>
+<rect x="1648" y="476" width="18" height="18" rx="3" fill="#3f7bc0"/>
+<text x="1676" y="491" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#50606f" text-anchor="start">HashMap lookup x1000  -  O(1) average</text>
+<rect x="1648" y="502" width="18" height="18" rx="3" fill="#c25252"/>
+<text x="1676" y="517" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="19" font-weight="400" fill="#50606f" text-anchor="start">Linear scan by status  -  O(n)</text>
+<text x="1620" y="924" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">The dataset grows 16 times across these three runs.</text>
+<text x="1620" y="953" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">The hash lookup stays flat at about 0.002 ms; the</text>
+<text x="1620" y="982" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">linear scan grows roughly 9 times.</text>
+<text x="1620" y="1021" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">A measurement is evidence, not proof. A fast lookup</text>
+<text x="1620" y="1050" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">does not demonstrate O(1) - it is consistent with it.</text>
+<text x="1620" y="1079" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">What supports the claim is the SHAPE of the two curves</text>
+<text x="1620" y="1108" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">as n grows, which is why the suite runs at several</text>
+<text x="1620" y="1137" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">sizes rather than one.</text>
+<rect x="1594" y="1224" width="698" height="470" rx="14" fill="#f4eef9" stroke="#8257a6" stroke-width="2"/>
+<rect x="1594" y="1224" width="698" height="62" rx="14" fill="#8257a6"/>
+<rect x="1594" y="1264" width="698" height="22" fill="#8257a6"/>
+<text x="1618" y="1267" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">TESTING AND RESULTS</text>
+<text x="1620" y="1324" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#172030" text-anchor="start">SUITE</text>
+<text x="1944" y="1324" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#172030" text-anchor="start">CHECKS</text>
+<text x="2054" y="1324" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="700" fill="#172030" text-anchor="start">COVERS</text>
+<line x1="1620" y1="1338" x2="2266" y2="1338" stroke="#c3ccd6" stroke-width="1.5"/>
+<text x="1620" y="1370" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">ds_smoke</text>
+<text x="1944" y="1370" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#172030" text-anchor="start">23</text>
+<text x="2054" y="1370" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">containers, deep copy, rehash</text>
+<text x="1620" y="1404" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">domain_smoke</text>
+<text x="1944" y="1404" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#172030" text-anchor="start">22</text>
+<text x="2054" y="1404" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">polymorphism, clone, operators</text>
+<text x="1620" y="1438" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">workflow_smoke</text>
+<text x="1944" y="1438" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#172030" text-anchor="start">34</text>
+<text x="2054" y="1438" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">service flow, invariants</text>
+<text x="1620" y="1472" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">restaurant_smoke</text>
+<text x="1944" y="1472" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#172030" text-anchor="start">45</text>
+<text x="2054" y="1472" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">ownership, undo, reports</text>
+<text x="1620" y="1506" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">persistence_smoke</text>
+<text x="1944" y="1506" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="21" font-weight="700" fill="#172030" text-anchor="start">25</text>
+<text x="2054" y="1506" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">round trip, corrupt files</text>
+<text x="1620" y="1550" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#4e9a63" text-anchor="start">149 checks passing</text>
+<text x="1620" y="1584" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#4e9a63" text-anchor="start">0 bytes leaked (leaks --atExit)</text>
+<text x="1620" y="1618" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#4e9a63" text-anchor="start">0 warnings under -Wall -Wextra</text>
+<rect x="1594" y="1728" width="698" height="560" rx="14" fill="#fbf2e8" stroke="#c2862c" stroke-width="2"/>
+<rect x="1594" y="1728" width="698" height="62" rx="14" fill="#c2862c"/>
+<rect x="1594" y="1768" width="698" height="22" fill="#c2862c"/>
+<text x="1618" y="1771" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">CONCLUSION AND LESSONS</text>
+<circle cx="1627" cy="1820" r="5" fill="#1f5fa8"/>
+<text x="1646" y="1828" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Storing money as a double would have been the</text>
+<text x="1646" y="1859" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">quietest bug in the project. Integer cents removed a</text>
+<text x="1646" y="1890" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">whole class of error before it happened.</text>
+<circle cx="1627" cy="1925" r="5" fill="#1f5fa8"/>
+<text x="1646" y="1933" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Catch order matters: invalid_argument derives from</text>
+<text x="1646" y="1964" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">logic_error, so catching the base first made the</text>
+<text x="1646" y="1995" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">derived handler unreachable. The compiler found it.</text>
+<circle cx="1627" cy="2030" r="5" fill="#1f5fa8"/>
+<text x="1646" y="2038" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Owning polymorphic pointers forces a virtual</text>
+<text x="1646" y="2069" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">clone(). Copying a Restaurant cannot work without</text>
+<text x="1646" y="2100" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">it, because the copier does not know the concrete</text>
+<text x="1646" y="2131" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">types.</text>
+<circle cx="1627" cy="2166" r="5" fill="#1f5fa8"/>
+<text x="1646" y="2174" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">Escalation on the kitchen rail is O(n) on purpose,</text>
+<text x="1646" y="2205" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">so the common dequeue stays O(1). A heap would</text>
+<text x="1646" y="2236" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="400" fill="#50606f" text-anchor="start">invert that trade.</text>
+<rect x="1594" y="2322" width="698" height="470" rx="14" fill="#eef4fb" stroke="#3f7bc0" stroke-width="2"/>
+<rect x="1594" y="2322" width="698" height="62" rx="14" fill="#3f7bc0"/>
+<rect x="1594" y="2362" width="698" height="22" fill="#3f7bc0"/>
+<text x="1618" y="2365" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="30" font-weight="700" fill="#ffffff" text-anchor="start">FUTURE DIRECTIONS AND LINKS</text>
+<text x="1620" y="2422" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">PROPOSED, NOT IMPLEMENTED: a balanced tree index for</text>
+<text x="1620" y="2451" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">range queries over order times; a binary heap if true</text>
+<text x="1620" y="2480" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">priority dispatch were needed; demand forecasting from</text>
+<text x="1620" y="2509" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">the stored sales history. None of these exist in the</text>
+<text x="1620" y="2538" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#172030" text-anchor="start">submitted code.</text>
+<text x="1620" y="2587" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#172030" text-anchor="start">GitHub</text>
+<text x="1620" y="2619" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#1f5fa8" text-anchor="start">github.com/Pranavxoxo/CSC6021-Restaurant-Manager</text>
+<text x="1620" y="2661" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="#172030" text-anchor="start">YouTube demo</text>
+<text x="1620" y="2693" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="21" font-weight="400" fill="#50606f" text-anchor="start">(link to be added)</text>
+<line x1="90" y1="3300" x2="2294" y2="3300" stroke="#c3ccd6" stroke-width="1.5"/>
+<text x="90" y="3336" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">CSC-6021 Individual OOP Portfolio Project   |   C++17, no STL containers for domain data   |   17 classes, 4 templated ADTs, ~5,600 lines</text></svg>
