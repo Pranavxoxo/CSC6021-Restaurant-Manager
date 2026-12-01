@@ -182,9 +182,9 @@ function hierarchy(x, base, baseNote, kids, colour) {
   s.addShape(pres.shapes.LINE, { x: x + 0.3, y: 4.1, w: 3.2, h: 0, line: { color: T.accent5, width: 1.25 }, objectName: "bar" + x });
   s.addShape(pres.shapes.LINE, { x: x + 1.9, y: 3.85, w: 0, h: 0.25, line: { color: T.accent5, width: 1.25 }, objectName: "stem" + x });
 }
-hierarchy(0.6, "MenuItem", "abstract · virtual sellingPrice, prepMinutes, clone", [
+hierarchy(0.6, "MenuItem", "abstract · virtual sellingPrice, clone · validating getters and setters", [
   ["FoodItem", "spice adds\nprep time"], ["BeverageItem", "over 16oz\n+25%"], ["SpecialItem", "discount,\nportions"]], T.accent3);
-hierarchy(8.9, "Order", "abstract · virtual total, serviceCharge, clone", [
+hierarchy(8.9, "Order", "abstract · virtual total, serviceCharge, clone · validating getters and setters", [
   ["DineInOrder", "18% gratuity\nparty of 6+"], ["TakeoutOrder", "flat $1.50\npackaging"]], T.accent4);
 
 [[2.5, "owns 1..*"], [10.8, "owns 0..*"]].forEach(([x, label], i) => {

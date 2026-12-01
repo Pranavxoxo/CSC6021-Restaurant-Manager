@@ -57,17 +57,19 @@
 <text x="451" y="653" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">- portionsRemaining_</text>
 <text x="451" y="668" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ sellingPrice() const</text>
 <text x="451" y="683" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ claimPortion()</text>
-<rect x="700" y="352" width="362" height="176" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
+<rect x="700" y="352" width="362" height="206" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
 <text x="881.0" y="371" text-anchor="middle" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" font-style="italic" fill="#1f2933">Order</text>
 <line x1="700" y1="379" x2="1062" y2="379" stroke="#c98a2e" stroke-width="1"/>
 <text x="711" y="394" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6b7a"> - orderId_ : int      - status_ : OrderStatus</text>
 <text x="711" y="409" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="11" fill="#5c6b7a"> - lines_ : ArrayList&lt;OrderLine&gt;</text>
-<text x="711" y="424" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ subtotal() const : Money</text>
-<text x="711" y="439" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ total() const : Money             «virtual»</text>
-<text x="711" y="454" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ serviceCharge() const : Money     «pure»</text>
-<text x="711" y="469" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ serviceType() const : string      «pure»</text>
-<text x="711" y="484" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ clone() const : Order*            «pure»</text>
-<text x="711" y="499" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ operator+=(const OrderLine&amp;) : Order&amp;</text>
+<text x="711" y="424" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ getOrderId() const : int</text>
+<text x="711" y="439" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ setStatus(OrderStatus) : void   validating</text>
+<text x="711" y="454" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ subtotal() const : Money</text>
+<text x="711" y="469" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ total() const : Money             «virtual»</text>
+<text x="711" y="484" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ serviceCharge() const : Money     «pure»</text>
+<text x="711" y="499" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ serviceType() const : string      «pure»</text>
+<text x="711" y="514" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ clone() const : Order*            «pure»</text>
+<text x="711" y="529" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ operator+=(const OrderLine&amp;) : Order&amp;</text>
 <rect x="690" y="596" width="180" height="118" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
 <text x="780.0" y="615" text-anchor="middle" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1f2933">DineInOrder</text>
 <line x1="690" y1="623" x2="870" y2="623" stroke="#c98a2e" stroke-width="1"/>
@@ -82,26 +84,32 @@
 <text x="896" y="653" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">- pickupSlot_</text>
 <text x="896" y="668" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ serviceCharge()</text>
 <text x="896" y="683" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">  flat $1.50 packaging</text>
-<rect x="1120" y="352" width="262" height="120" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
+<rect x="1120" y="352" width="262" height="138" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
 <text x="1251.0" y="371" text-anchor="middle" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1f2933">Table</text>
 <line x1="1120" y1="379" x2="1382" y2="379" stroke="#c98a2e" stroke-width="1"/>
 <text x="1131" y="394" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">- number_, seats_ : int</text>
 <text x="1131" y="409" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">- status_ : TableStatus</text>
-<text x="1131" y="424" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ canSeat(int) const : bool</text>
-<text x="1131" y="439" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ assign(int, int) : void</text>
-<rect x="1404" y="352" width="240" height="120" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
+<text x="1131" y="424" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ getSeats() const : int</text>
+<text x="1131" y="439" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ setSeats(int) : void   validating</text>
+<text x="1131" y="454" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ canSeat(int) const : bool</text>
+<text x="1131" y="469" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ assign(int, int) : void</text>
+<rect x="1404" y="352" width="240" height="138" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
 <text x="1524.0" y="371" text-anchor="middle" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1f2933">KitchenTicket</text>
 <line x1="1404" y1="379" x2="1644" y2="379" stroke="#c98a2e" stroke-width="1"/>
 <text x="1415" y="394" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">- priority_ : int</text>
 <text x="1415" y="409" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">- fired_ : bool</text>
-<text x="1415" y="424" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ escalate() : void</text>
-<text x="1415" y="439" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ operator&lt;() const</text>
+<text x="1415" y="424" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ getPriority() const : int</text>
+<text x="1415" y="439" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ setPriority(int) : void</text>
+<text x="1415" y="454" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ escalate() : void</text>
+<text x="1415" y="469" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ operator&lt;() const</text>
 <rect x="1120" y="494" width="262" height="110" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
 <text x="1251.0" y="513" text-anchor="middle" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1f2933">Payment</text>
 <line x1="1120" y1="521" x2="1382" y2="521" stroke="#c98a2e" stroke-width="1"/>
 <text x="1131" y="536" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">- amount_, tip_ : Money</text>
 <text x="1131" y="551" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">- method_ : PaymentMethod</text>
-<text x="1131" y="566" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ grandTotal() const : Money</text>
+<text x="1131" y="566" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ getTip() const : const Money&amp;</text>
+<text x="1131" y="581" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ setTip(const Money&amp;) : void</text>
+<text x="1131" y="596" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="11" fill="#5c6b7a">+ grandTotal() const : Money</text>
 <rect x="1404" y="494" width="240" height="110" rx="7" fill="#fdf2e2" stroke="#c98a2e" stroke-width="1.6"/>
 <text x="1524.0" y="513" text-anchor="middle" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1f2933">OrderLine</text>
 <line x1="1404" y1="521" x2="1644" y2="521" stroke="#c98a2e" stroke-width="1"/>
@@ -192,4 +200,5 @@
 <text x="76" y="1060" font-size="11" fill="#5c6b7a">Filled diamond = composition: the whole owns the part and destroys it. Restaurant is the only owner of MenuItem* and Order*.</text>
 <text x="76" y="1077" font-size="11" fill="#5c6b7a">Hollow triangle = generalisation, pointing at the base class.  Dashed arrow = dependency / binding of a template.</text>
 <text x="76" y="1094" font-size="11" fill="#5c6b7a">const on an operation means it cannot modify the object; getters and every query used by reports are const.</text>
+<text x="76" y="1111" font-size="11" fill="#5c6b7a">Members are elided, as UML allows. Every attribute is private and reached only through accessors: the classes declare 70 getters and setters in total, and every setter validates before it assigns.</text>
 </svg>

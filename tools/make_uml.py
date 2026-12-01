@@ -287,9 +287,11 @@ def class_diagram():
         "+ claimPortion()"], "domain"))
 
     # ---- Order hierarchy
-    b.append(box(700, 352, 362, 176, "Order", [
+    b.append(box(700, 352, 362, 206, "Order", [
         "~ - orderId_ : int      - status_ : OrderStatus",
         "~ - lines_ : ArrayList<OrderLine>",
+        "+ getOrderId() const : int",
+        "+ setStatus(OrderStatus) : void   validating",
         "+ subtotal() const : Money",
         "+ total() const : Money             «virtual»",
         "+ serviceCharge() const : Money     «pure»",
@@ -309,19 +311,25 @@ def class_diagram():
         "  flat $1.50 packaging"], "domain"))
 
     # ---- supporting records
-    b.append(box(1120, 352, 262, 120, "Table", [
+    b.append(box(1120, 352, 262, 138, "Table", [
         "- number_, seats_ : int",
         "- status_ : TableStatus",
+        "+ getSeats() const : int",
+        "+ setSeats(int) : void   validating",
         "+ canSeat(int) const : bool",
         "+ assign(int, int) : void"], "domain"))
-    b.append(box(1404, 352, 240, 120, "KitchenTicket", [
+    b.append(box(1404, 352, 240, 138, "KitchenTicket", [
         "- priority_ : int",
         "- fired_ : bool",
+        "+ getPriority() const : int",
+        "+ setPriority(int) : void",
         "+ escalate() : void",
         "+ operator<() const"], "domain"))
     b.append(box(1120, 494, 262, 110, "Payment", [
         "- amount_, tip_ : Money",
         "- method_ : PaymentMethod",
+        "+ getTip() const : const Money&",
+        "+ setTip(const Money&) : void",
         "+ grandTotal() const : Money"], "domain"))
     b.append(box(1404, 494, 240, 110, "OrderLine", [
         "- unitPrice_ : Money",
@@ -405,6 +413,7 @@ def class_diagram():
         "Filled diamond = composition: the whole owns the part and destroys it. Restaurant is the only owner of MenuItem* and Order*.",
         "Hollow triangle = generalisation, pointing at the base class.  Dashed arrow = dependency / binding of a template.",
         "const on an operation means it cannot modify the object; getters and every query used by reports are const.",
+        "Members are elided, as UML allows. Every attribute is private and reached only through accessors: the classes declare 70 getters and setters in total, and every setter validates before it assigns.",
     ]
     ly = 1026
     for ln in legend:

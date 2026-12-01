@@ -100,7 +100,29 @@ of Three matters here.
 > are two overloads of `findOrder`, a const one and a non-const one, so a read-only
 > restaurant can still be searched."
 
-### 7. Visibility — the minus and plus signs
+### 7. Getters and setters — where they are, and why only some are drawn
+
+Expect exactly this question. The honest answer:
+
+> "They are on the diagram, one representative pair per class — `getName()` and
+> `setBasePrice()` on MenuItem, `getOrderId()` and `setStatus()` on Order,
+> `getSeats()` and `setSeats()` on Table, `getPriority()` and `setPriority()` on
+> KitchenTicket, `getTip()` and `setTip()` on Payment.
+>
+> The classes actually declare **seventy** getters and setters between them. Drawing
+> all seventy would make the diagram unreadable, and UML explicitly allows eliding
+> members — that is what the note in the legend says.
+>
+> The important part is not the count, it is that **every attribute is private and
+> there is no other way in.** And the setters are not pass-throughs: they validate.
+> `setSeats` refuses to resize a table that is currently occupied. `setStatus`
+> refuses to reopen an order that has already been paid. `setSpiceLevel` throws
+> outside zero to three. That is what encapsulation buys — an invariant that cannot
+> be broken from outside the class."
+
+If pushed on a specific one, open `include/domain/Table.h` and show `setSeats`.
+
+### 8. Visibility — the minus and plus signs
 
 > "`-` is private, `+` is public. **Every attribute is private, without exception.**
 > The only way in is through the public operations, and the setters validate, so an
