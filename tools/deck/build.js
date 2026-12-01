@@ -151,7 +151,7 @@ s.addNotes("Point top to bottom. The sentence that matters: each layer depends o
 
 // ---------------------------------------------------------------- Figure 2
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Design" });
-s.addText("Figure 2 — class model: two hierarchies and one owner", { placeholder: "title" });
+s.addText("Figure 2 — the class model", { placeholder: "title" });
 
 s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 4.6, y: 1.35, w: 4.1, h: 0.95, rectRadius: 0.05,
   fill: { color: T.accent1 }, line: { color: T.accent1 }, objectName: "rootBox" });

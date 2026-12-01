@@ -50,9 +50,9 @@ function heading(x, y, text) {
 }
 function para(x, y, text, size, colour) {
   size = size || TEXT;
-  const perLine = (CW * 72) / (size * 0.50);
+  const perLine = (CW * 72) / (size * 0.54);
   const lines = Math.max(1, Math.ceil(text.length / perLine));
-  const h = lines * size * 1.26 / 72 + 0.08;
+  const h = lines * size * 1.34 / 72 + 0.14;
   s.addText(text, { x, y, w: CW, h, fontSize: size, color: colour || BODY,
     isTextBox: true, margin: 0 });
   return y + h + 0.16;
@@ -61,9 +61,9 @@ function bullets(x, y, items, size) {
   size = size || TEXT;
   let yy = y;
   items.forEach(t => {
-    const perLine = (CW * 72 - 26) / (size * 0.50);
+    const perLine = (CW * 72 - 40) / (size * 0.54);
     const lines = Math.max(1, Math.ceil(t.length / perLine));
-    const h = lines * size * 1.26 / 72 + 0.06;
+    const h = lines * size * 1.34 / 72 + 0.12;
     s.addShape(pres.shapes.OVAL, { x: x + 0.06, y: yy + 0.13, w: 0.16, h: 0.16,
       fill: { color: GREEN }, line: { color: GREEN }, objectName: "b" + (secN) + yy });
     s.addText(t, { x: x + 0.42, y: yy, w: CW - 0.42, h, fontSize: size, color: BODY,
@@ -194,7 +194,7 @@ y = heading(x4, y, "Performance");
 // Drawn with shapes rather than addChart: a native chart is invisible in the
 // exported JPG, and the poster has to carry the evidence in every format.
 (function barChart(cx, cy, cw, ch) {
-  const PAD_L = 1.45, PAD_R = 0.25, PAD_T = 0.95, PAD_B = 1.05;
+  const PAD_L = 1.45, PAD_R = 0.25, PAD_T = 1.40, PAD_B = 1.05;
   const plotW = cw - PAD_L - PAD_R, plotH = ch - PAD_T - PAD_B;
   const baseY = cy + PAD_T + plotH, peak = 0.016;
   const data = [["n = 250", 0.0020, 0.0017], ["n = 1000", 0.0020, 0.0035], ["n = 4000", 0.0022, 0.0150]];
@@ -210,19 +210,19 @@ y = heading(x4, y, "Performance");
       fontSize: 15, color: MUTED, align: "right", valign: "middle", isTextBox: true, margin: 0 });
   }
   // kept inside the left gutter so it cannot collide with the legend
-  s.addText("ms", { x: cx + 0.1, y: cy + PAD_T - 0.42, w: 1.3, h: 0.36,
+  s.addText("ms", { x: cx + 0.1, y: cy + 0.14, w: 1.25, h: 0.34,
     fontSize: 14, color: MUTED, align: "right", isTextBox: true, margin: 0 });
 
-  const groupW = plotW / data.length, barW = groupW * 0.26;
+  const groupW = plotW / data.length, barW = groupW * 0.24;
   data.forEach(([label, hash, scan], i) => {
     const gx = cx + PAD_L + groupW * i + groupW / 2;
     [[hash, MAROO], [scan, "1565A0"]].forEach(([v, colour], j) => {
       const bh = (v / peak) * plotH;
-      const bx = gx - barW * 1.08 + j * barW * 1.16;
+      const bx = gx - barW * 1.25 + j * barW * 1.5;
       s.addShape(pres.shapes.RECTANGLE, { x: bx, y: baseY - bh, w: barW, h: bh,
         fill: { color: colour }, line: { color: colour }, objectName: "bar" + i + j });
-      s.addText(v.toFixed(4), { x: bx - 0.3, y: baseY - bh - 0.46, w: barW + 0.6, h: 0.4,
-        fontSize: 14, color: BODY, align: "center", isTextBox: true, margin: 0 });
+      s.addText(v.toFixed(4), { x: bx - 0.07, y: baseY - bh - 0.42, w: barW + 0.14, h: 0.36,
+        fontSize: 13, color: BODY, align: "center", isTextBox: true, margin: 0 });
     });
     s.addText(label, { x: gx - groupW / 2, y: baseY + 0.12, w: groupW, h: 0.45,
       fontSize: 18, bold: true, color: BODY, align: "center", isTextBox: true, margin: 0 });
@@ -255,9 +255,9 @@ s.addTable([
      border: { type: "solid", color: RULE, pt: 1 }, fill: { color: "FFFFFF" },
      rowH: 0.52, valign: "middle", margin: [0.04, 0.12, 0.04, 0.12] });
 y += 3.35;
-s.addText("149 checks passing      0 bytes leaked      0 warnings under -Wall -Wextra",
+s.addText("149 checks   ·   0 bytes leaked   ·   0 warnings",
   { x: x4, y: y, w: CW, h: 0.55, fontSize: 22, bold: true, color: GREEN, isTextBox: true, margin: 0 });
-y += 0.75;
+y += 0.8;
 
 y = heading(x4, y, "Conclusion and Lessons");
 y = bullets(x4, y, [
