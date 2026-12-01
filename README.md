@@ -6,7 +6,17 @@ Instructor: Dr. Victor Govindaswamy
 Concordia University Chicago
 Individual OOP Portfolio Project
 
-**YouTube demo:** _(paste link)_
+## Project links
+
+| Artifact | Link |
+|---|---|
+| GitHub repository | https://github.com/Pranavxoxo/CSC6021-Restaurant-Manager |
+| YouTube presentation and demonstration | _(added after upload)_ |
+| LinkedIn portfolio post | _(added after posting)_ |
+
+The three public artifacts cross-link to each other, as the brief requires: the
+LinkedIn post links to GitHub and YouTube, this README links to YouTube and
+LinkedIn, and the YouTube description links back to GitHub and LinkedIn.
 
 ---
 
