@@ -232,6 +232,33 @@ s.addText("Cascading templates:  HashMap<int, Stack<std::string>>  compiles and 
   { x: 0.6, y: 6.15, w: 12.1, h: 0.35, fontSize: 12.5, italic: true, color: T.accent1, isTextBox: true, margin: 0 });
 s.addNotes("If asked why a hash table and not a tree: lookup by id is the hot path, I do not need ordered traversal by id, so I paid nothing for ordering I was not using.");
 
+// ---------------------------------------------------------------- C++ feature map
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Design" });
+s.addText("Where each C++ feature actually lives", { placeholder: "title" });
+
+const feat = [
+  ["Encapsulation", "Every data member private. Setters validate, so an invariant cannot be broken from outside.", "Table::setSeats refuses to resize an occupied table"],
+  ["const correctness", "Read-only parameters are const T&. Every getter and every query a report uses is const.", "findOrder has a const and a non-const overload"],
+  ["Constructors", "Default and parameterised on every class; copy constructors where copying is meaningful.", "DineInOrder(id, epoch, table, server, party)"],
+  ["Copy semantics", "Rule of Three on all five owning classes. Deep copy, verified leak-free.", "Restaurant copy clones every MenuItem* and Order*"],
+  ["Operator overloading", "Eight operators, each where it reads naturally rather than for the sake of it.", "<<  ==  <  +  +=  -  *  []"],
+  ["Templates", "Four container templates, plus a cascading instantiation exercised by the tests.", "HashMap<int, Stack<std::string>>"],
+  ["Header organisation", "One class per header, #ifndef guards throughout, templates split .h / .tpp.", "include/ds, domain, core, io, perf, ui"],
+];
+feat.forEach(([name, body, example], i) => {
+  const y = 1.32 + i * 0.73;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y, w: 12.1, h: 0.64, rectRadius: 0.04,
+    fill: { color: i % 2 ? C.background1 : T.lt2 }, line: { color: i % 2 ? T.lt2 : T.lt2, width: 1 },
+    objectName: "feat" + i });
+  s.addText(name, { x: 0.82, y, w: 2.25, h: 0.64, fontSize: 12.5, bold: true, color: T.accent1,
+    valign: "middle", isTextBox: true, margin: 0 });
+  s.addText(body, { x: 3.12, y, w: 5.5, h: 0.64, fontSize: 11.5, color: T.dk2,
+    valign: "middle", isTextBox: true, margin: 0 });
+  s.addText(example, { x: 8.75, y, w: 3.75, h: 0.64, fontSize: 10.5, color: C.text1,
+    fontFace: "Consolas", valign: "middle", isTextBox: true, margin: 0 });
+});
+s.addNotes("Do not read this slide out. Point at two rows: const correctness and the cascading template. The right-hand column is where to look in the code if asked.");
+
 // ---------------------------------------------------------------- polymorphism
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Design" });
 s.addText("One call, different behaviour", { placeholder: "title" });
@@ -265,6 +292,45 @@ s.addNotes("Read one row out loud rather than all six. The 20oz drink is the cle
 
 // ================================================================ SECTION 3
 pres.addSection({ title: "Evidence" });
+
+// ---------------------------------------------------------------- worked trace
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
+s.addText("Worked trace — finding order 5002 in the hash table", { placeholder: "title" });
+
+const steps = [
+  ["1", "Hash the key", "hashKey(5002) returns 5002 — integer keys hash to themselves, so the work is in the modulo, not the hash."],
+  ["2", "Pick the bucket", "5002 % 101 = 54.  101 is prime, which spreads consecutive order ids across buckets instead of clustering them."],
+  ["3", "Walk the chain", "buckets_[54] holds a short linked list. Compare keys along it until one matches or the chain ends."],
+  ["4", "Return or throw", "A match returns a reference to the Order*. No match throws out_of_range — the caller never gets a null it forgot to check."],
+];
+steps.forEach(([n, head, body], i) => {
+  const y = 1.35 + i * 1.05;
+  s.addShape(pres.shapes.OVAL, { x: 0.62, y: y + 0.04, w: 0.4, h: 0.4,
+    fill: { color: T.accent1 }, line: { color: T.accent1 }, objectName: "step" + i });
+  s.addText(n, { x: 0.62, y: y + 0.04, w: 0.4, h: 0.4, align: "center", valign: "middle",
+    fontSize: 14, bold: true, color: C.background1, isTextBox: true, margin: 0 });
+  s.addText(head, { x: 1.18, y, w: 6.2, h: 0.4, fontSize: 14.5, bold: true, color: C.text1, isTextBox: true, margin: 0 });
+  s.addText(body, { x: 1.18, y: y + 0.38, w: 6.2, h: 0.62, fontSize: 11.5, color: T.dk2, isTextBox: true, margin: 0 });
+  if (i < 3) s.addShape(pres.shapes.LINE, { x: 0.82, y: y + 0.46, w: 0, h: 0.58,
+    line: { color: T.lt2, width: 2 }, objectName: "stepline" + i });
+});
+
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.7, y: 1.35, w: 5.0, h: 2.5, rectRadius: 0.05,
+  fill: { color: "1C1714" }, line: { color: "1C1714" }, objectName: "traceTerm" });
+s.addText([
+  { text: "bucket 52  -> (empty)\n", options: { color: "7F8C99" } },
+  { text: "bucket 53  -> 5103\n", options: { color: "7F8C99" } },
+  { text: "bucket 54  -> 5002 -> 5305\n", options: { color: T.accent3 } },
+  { text: "              ^ match, 1 compare\n", options: { color: T.accent2 } },
+  { text: "bucket 55  -> (empty)\n", options: { color: "7F8C99" } },
+  { text: "\nbuckets 101  collisions 0\nlongest chain 1  load 0.040", options: { color: "D8E2EC" } },
+], { x: 7.92, y: 1.55, w: 4.6, h: 2.2, fontSize: 11.5, fontFace: "Consolas", isTextBox: true, margin: 0 });
+
+card(s, 7.7, 4.05, 5.0, 1.85, { fill: T.lt2 });
+s.addText("Why this is O(1) on average", { x: 7.95, y: 4.22, w: 4.5, h: 0.35, fontSize: 14, bold: true, color: C.text1, isTextBox: true, margin: 0 });
+s.addText("The cost is one modulo plus the length of one chain. Load factor is held under 0.75 by rehashing, so chains stay short — the measured longest chain here is 1. If every key collided the chain would be length n and lookup would degrade to O(n), which is why the program reports longestChain() rather than asserting O(1).",
+  { x: 7.95, y: 4.6, w: 4.5, h: 1.2, fontSize: 11, color: T.dk2, isTextBox: true, margin: 0 });
+s.addNotes("This is the worked trace the brief asks for. Walk the four steps, then point at the bucket listing on the right.");
 
 // ---------------------------------------------------------------- persistence
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
@@ -375,6 +441,47 @@ s.addText("make tests  builds and runs all five suites · leaks --atExit confirm
   { x: 0.6, y: 6.1, w: 12.1, h: 0.4, fontSize: 11.5, italic: true, color: T.accent5, isTextBox: true, margin: 0 });
 s.addNotes("Run make tests live if there is time. It takes about two seconds.");
 
+// ---------------------------------------------------------------- bug story
+s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
+s.addText("A bug the compiler caught, and one the tests did not", { placeholder: "title" });
+
+card(s, 0.6, 1.32, 5.9, 4.5);
+s.addShape(pres.shapes.RECTANGLE, { x: 0.9, y: 1.58, w: 0.44, h: 0.44, fill: { color: T.accent1 }, line: { color: T.accent1 }, objectName: "bug1" });
+s.addText("1", { x: 0.9, y: 1.58, w: 0.44, h: 0.44, align: "center", valign: "middle", fontSize: 15, bold: true, color: C.background1, isTextBox: true, margin: 0 });
+s.addText("Unreachable exception handler", { x: 1.48, y: 1.56, w: 4.8, h: 0.48, fontSize: 16, bold: true, color: C.text1, isTextBox: true, margin: 0 });
+s.addText("Ten menu handlers caught the base class first. Because std::invalid_argument derives from std::logic_error, the second handler could never run — every validation error was reported by the wrong branch.",
+  { x: 0.9, y: 2.12, w: 5.3, h: 1.0, fontSize: 12, color: T.dk2, isTextBox: true, margin: 0 });
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.9, y: 3.14, w: 5.3, h: 1.35, rectRadius: 0.05,
+  fill: { color: "1C1714" }, line: { color: "1C1714" }, objectName: "bugterm1" });
+s.addText([
+  { text: "warning: exception of type\n'const std::invalid_argument&'\nwill be caught by earlier handler\n", options: { color: "E8A09A" } },
+  { text: "note: for type 'const std::logic_error&'", options: { color: "7F8C99" } },
+], { x: 1.08, y: 3.3, w: 5.0, h: 1.1, fontSize: 10.5, fontFace: "Consolas", isTextBox: true, margin: 0 });
+s.addText([
+  { text: "Fix:  ", options: { bold: true, color: T.accent1 } },
+  { text: "catch the derived type first in all ten handlers. Found by -Wall -Wextra, not by a test — the messages happened to be identical, so behaviour looked correct.", options: { color: T.dk2 } },
+], { x: 0.9, y: 4.62, w: 5.3, h: 1.0, fontSize: 12, isTextBox: true, margin: 0 });
+
+card(s, 6.8, 1.32, 5.9, 4.5);
+s.addShape(pres.shapes.RECTANGLE, { x: 7.1, y: 1.58, w: 0.44, h: 0.44, fill: { color: T.accent4 }, line: { color: T.accent4 }, objectName: "bug2" });
+s.addText("2", { x: 7.1, y: 1.58, w: 0.44, h: 0.44, align: "center", valign: "middle", fontSize: 15, bold: true, color: C.background1, isTextBox: true, margin: 0 });
+s.addText("The demo script was wrong, not the code", { x: 7.68, y: 1.56, w: 4.8, h: 0.48, fontSize: 16, bold: true, color: C.text1, isTextBox: true, margin: 0 });
+s.addText("Running my own demo sequence end to end, the serve step failed. The seeded data leaves two tickets already on the rail, so cook-next correctly cooked an older order and mine was still waiting.",
+  { x: 7.1, y: 2.12, w: 5.3, h: 1.0, fontSize: 12, color: T.dk2, isTextBox: true, margin: 0 });
+s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 7.1, y: 3.14, w: 5.3, h: 1.35, rectRadius: 0.05,
+  fill: { color: "1C1714" }, line: { color: "1C1714" }, objectName: "bugterm2" });
+s.addText([
+  { text: "cooked: Ticket 9002  order #5003\n", options: { color: "D8E2EC" } },
+  { text: "cooked: Ticket 9003  order #5004\n", options: { color: "D8E2EC" } },
+  { text: "cooked: Ticket 9004  order #5005\n", options: { color: T.accent3 } },
+  { text: "!! the order must be READY before\n   it can be served", options: { color: "E8A09A" } },
+], { x: 7.28, y: 3.3, w: 5.0, h: 1.1, fontSize: 10.5, fontFace: "Consolas", isTextBox: true, margin: 0 });
+s.addText([
+  { text: "Fix:  ", options: { bold: true, color: T.accent4 } },
+  { text: "none in the code — the queue was right and the refusal was correct. The script now drains the rail and uses the moment to show that FIFO does not care who is watching.", options: { color: T.dk2 } },
+], { x: 7.1, y: 4.62, w: 5.3, h: 1.0, fontSize: 12, isTextBox: true, margin: 0 });
+s.addNotes("The second one is the better story: a failing step that turned out to be the data structure behaving correctly. Say that the lesson was to test the demonstration, not just the code.");
+
 // ---------------------------------------------------------------- poster
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
 s.addText("Project poster", { placeholder: "title" });
@@ -437,7 +544,12 @@ lessons.forEach(([head, body, colour], i) => {
   s.addText(head, { x: x + 0.86, y: y + 0.28, w: 4.8, h: 0.48, fontSize: 15, bold: true, color: C.text1, isTextBox: true, margin: 0 });
   s.addText(body, { x: x + 0.3, y: y + 0.88, w: 5.3, h: 1.15, fontSize: 12, color: T.dk2, isTextBox: true, margin: 0 });
 });
-s.addNotes("If asked what you would do differently: escape CSV fields instead of stripping commas, and let the hash table shrink after a large dataset is cleared.");
+card(s, 0.6, 6.32, 12.1, 0.72, { fill: T.lt2 });
+s.addText([
+  { text: "What I would improve next:  ", options: { bold: true, color: T.accent1 } },
+  { text: "escape CSV fields instead of stripping commas; let the hash table shrink after a large dataset is cleared; and add a shape-aware layout check to the diagram generators so a clipped label fails the build rather than the eye.", options: { color: T.dk2 } },
+], { x: 0.9, y: 6.46, w: 11.5, h: 0.5, fontSize: 12, isTextBox: true, margin: 0 });
+s.addNotes("The improvement line at the bottom is required by the brief - do not skip it.");
 
 // ---------------------------------------------------------------- closing
 s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Close" });
