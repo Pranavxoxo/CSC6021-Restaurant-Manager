@@ -6,13 +6,15 @@ pres.layout = "ACCA_POSTER";                 // must be set before any slide
 pres.author = "Pranav Anil Singh";
 pres.title  = "Restaurant Table, Order and Kitchen Queue Manager";
 
-const INK   = "111111";
-const BODY  = "222222";
-const MUTED = "555555";
+const BLUE  = "0060C2";   // the template master's background (accent6)
+const INK   = "111111";   // text on white cards
+const BODY  = "F4F8FC";   // body text on the blue ground
+const MUTED = "C3D6EA";
+const CARD  = "FFFFFF";
 const MAROO = "7B1E3A";   // CSC CUC cougar maroon
 const PURPL = "6B2FA0";   // CSC CUC purple
 const GREEN = "00B050";   // the template's own accent
-const RULE  = "CFCFCF";
+const RULE  = "9FC2E4";
 const PANEL = "F4F2F7";
 const TERM  = "14110F";
 
@@ -21,7 +23,7 @@ const COLS = [0.8, 12.6, 24.4, 36.2];
 const CW   = 10.9;
 
 const s = pres.addSlide();
-s.background = { color: "FFFFFF" };
+s.background = { color: BLUE };
 
 // ---------------------------------------------------------------- header
 s.addImage({ path: "image3.JPG", x: 2.0, y: 0.4, w: 4.0, h: 4.6 });
@@ -44,7 +46,7 @@ s.addText("Concordia University Chicago",
   { x: 9.8, y: 3.82, w: 27.2, h: 0.5, fontSize: 20, color: "EAF7EE",
     align: "center", valign: "middle", isTextBox: true, margin: 0 });
 s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 5.5, w: 46.4, h: 0.06,
-  fill: { color: MAROO }, line: { color: MAROO }, objectName: "headRule" });
+  fill: { color: GREEN }, line: { color: GREEN }, objectName: "headRule" });
 
 // ---------------------------------------------------------------- helpers
 let secN = 0;
@@ -83,7 +85,7 @@ function bullets(x, y, items, size) {
   return yy + 0.06;
 }
 function label(x, y, text) {
-  s.addText(text, { x, y, w: CW, h: 0.58, fontSize: SUB, bold: true, color: MAROO,
+  s.addText(text, { x, y, w: CW, h: 0.58, fontSize: SUB, bold: true, color: "FFD98A",
     isTextBox: true, margin: 0 });
   return y + 0.64;
 }
@@ -97,6 +99,77 @@ function terminal(x, y, lines, size) {
     { x: x + 0.25, y: y + 0.2, w: CW - 0.5, h: h - 0.4, fontSize: size,
       fontFace: "Consolas", isTextBox: true, margin: 0, lineSpacingMultiple: 1.12 });
   return y + h + 0.2;
+}
+
+
+// Compact UML class diagram, drawn as shapes so it is sharp at poster size.
+// Shows only what the notation questions are about: the two hierarchies, the
+// composition root that owns them, and the templated containers underneath.
+function classDiagram(x, y) {
+  const card = (bx, by, bw, bh, name, sub, italic, edge) => {
+    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by, w: bw, h: bh, rectRadius: 0.03,
+      fill: { color: CARD }, line: { color: edge || "8FB6D8", width: 2 },
+      objectName: "uml" + bx + by });
+    s.addText([
+      { text: name + (sub ? "\n" : ""), options: { bold: true, italic: !!italic, fontSize: bw < 3 ? 17 : 21, color: INK } },
+      { text: sub || "", options: { fontSize: bw < 3 ? 12.5 : 15, color: "5A6B7A" } },
+    ], { x: bx + 0.1, y: by, w: bw - 0.2, h: bh, align: "center", valign: "middle",
+         isTextBox: true, margin: 0 });
+  };
+  const line = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE,
+    { x: Math.min(x1,x2), y: Math.min(y1,y2), w: Math.abs(x2-x1), h: Math.abs(y2-y1),
+      line: { color: "CFE2F3", width: 1.75,
+              beginArrowType: "none", endArrowType: "none" },
+      flipH: (x2 < x1), objectName: "uline" + x1 + y1 });
+
+  // composition root
+  card(x + 2.3, y, 6.3, 0.9, "Restaurant", "composition root · owns every domain object", false, GREEN);
+
+  // the two abstract bases
+  const baseY = y + 1.55;
+  card(x,       baseY, 5.25, 1.0, "MenuItem", "abstract · virtual sellingPrice, clone", true, "C98A2E");
+  card(x + 5.65, baseY, 5.25, 1.0, "Order",    "abstract · virtual total, serviceCharge", true, "C98A2E");
+
+  // filled diamonds at the owner's end = composition
+  [[x + 2.62, "1..*"], [x + 8.28, "0..*"]].forEach(([dx, mult], i) => {
+    line(x + (i ? 6.6 : 4.6), y + 0.9, dx, baseY);
+    s.addShape(pres.shapes.DIAMOND, { x: dx - 0.17, y: y + 0.98, w: 0.34, h: 0.24,
+      fill: { color: "0B3A66" }, line: { color: "0B3A66" }, objectName: "dia" + i });
+    s.addText(mult, { x: dx + 0.2, y: y + 0.95, w: 0.9, h: 0.3, fontSize: 14,
+      color: MUTED, isTextBox: true, margin: 0 });
+  });
+
+  // derived classes, with a hollow triangle pointing at the parent
+  const kidY = baseY + 1.75;
+  const kids = [
+    [x,        1.68, "FoodItem",     "spice adds prep"],
+    [x + 1.80, 1.68, "BeverageItem", "size upcharge"],
+    [x + 3.60, 1.65, "SpecialItem",  "discount"],
+    [x + 5.65, 2.55, "DineInOrder",  "18% gratuity"],
+    [x + 8.35, 2.55, "TakeoutOrder", "packaging fee"],
+  ];
+  kids.forEach(([kx, kw, name, sub], i) => {
+    card(kx, kidY, kw, 1.02, name, sub, false, "8FB6D8");
+    const px = (i < 3) ? x + 2.62 : x + 8.28;
+    line(kx + kw / 2, kidY, px, baseY + 1.22);
+    if (i === 0 || i === 3) {
+      s.addShape(pres.shapes.ISOSCELES_TRIANGLE, { x: px - 0.18, y: baseY + 1.0, w: 0.36, h: 0.26,
+        fill: { color: CARD }, line: { color: "CFE2F3", width: 1.75 }, objectName: "tri" + i });
+    }
+  });
+
+  // the containers everything is stored in
+  const tY = kidY + 1.35;
+  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: tY, w: CW, h: 0.95, rectRadius: 0.03,
+    fill: { color: "0B3A66" }, line: { color: "0B3A66" }, objectName: "umlT" });
+  s.addText([
+    { text: "Queue<T>   Stack<T>   HashMap<K,V>   ArrayList<T>\n", options: { bold: true, fontSize: 19, color: "FFFFFF" } },
+    { text: "all templated · all Rule of Three · HashMap<int, Stack<string>> is the cascading case", options: { fontSize: 14, color: "BBD6EE" } },
+  ], { x: x + 0.15, y: tY, w: CW - 0.3, h: 0.95, align: "center", valign: "middle", isTextBox: true, margin: 0 });
+
+  s.addText("italic = abstract      hollow triangle = inheritance, pointing at the parent      filled diamond = composition, at the owner's end      1..* = one or more",
+    { x, y: tY + 1.05, w: CW, h: 0.6, fontSize: 14, color: MUTED, isTextBox: true, margin: 0 });
+  return tY + 1.75;
 }
 
 // ================================================================ COLUMN 1
@@ -137,7 +210,7 @@ y = para(x2, y, "All four own heap memory and are verified leak-free with leaks 
 y += 0.3;
 y = heading(x2, y, "System Architecture");
 const layers = [
-  ["PRESENTATION", "main.cpp — four lines of wiring\nMenuSystem — ten submenus, every prompt", PURPL],
+  ["PRESENTATION", "main.cpp — four lines of wiring\nMenuSystem — ten submenus, every prompt", "5B2C9E"],
   ["CONTROL", "Restaurant — composition root and the\nonly owner of every domain object", MAROO],
   ["DOMAIN", "MenuItem (+3)  Order (+2)  Table\nKitchenTicket  Payment  Money  OrderLine", "B07B00"],
   ["DATA STRUCTURES", "Queue  Stack  HashMap  ArrayList\nall templated, all Rule of Three", "2E7D32"],
@@ -146,10 +219,10 @@ const layers = [
 layers.forEach(([name, body, colour], i) => {
   const ly = y + i * 1.62;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x2, y: ly, w: CW, h: 1.36, rectRadius: 0.03,
-    fill: { color: "FFFFFF" }, line: { color: colour, width: 2.5 }, objectName: "arch" + i });
+    fill: { color: CARD }, line: { color: colour, width: 2.5 }, objectName: "arch" + i });
   s.addText(name, { x: x2 + 0.25, y: ly + 0.1, w: CW - 0.5, h: 0.42, fontSize: 22, bold: true,
     color: colour, isTextBox: true, margin: 0 });
-  s.addText(body, { x: x2 + 0.25, y: ly + 0.5, w: CW - 0.5, h: 0.8, fontSize: 19, color: BODY,
+  s.addText(body, { x: x2 + 0.25, y: ly + 0.5, w: CW - 0.5, h: 0.8, fontSize: 19, color: "3A4A58",
     isTextBox: true, margin: 0, lineSpacingMultiple: 1.1 });
   if (i < layers.length - 1) {
     s.addShape(pres.shapes.LINE, { x: x2 + CW / 2, y: ly + 1.36, w: 0, h: 0.26,
@@ -162,6 +235,10 @@ y = para(x2, y, "Each layer depends only on the one beneath it. Restaurant never
 // ================================================================ COLUMN 3
 y = 6.2;
 const x3 = COLS[2];
+y = heading(x3, y, "Class Diagram");
+y = classDiagram(x3, y);
+
+y += 0.25;
 y = heading(x3, y, "Persistence and Error Handling");
 y = bullets(x3, y, [
   "Five CSV files — meta, menu, tables, orders, payments. The format is documented in the README.",
@@ -197,17 +274,6 @@ y = terminal(x3, y, [
   "  longest chain 1   load factor 0.040",
 ], 19);
 
-y += 0.25;
-y = heading(x3, y, "Future Directions");
-y = para(x3, y, "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range queries over order times; a binary heap if true priority dispatch were ever needed; demand forecasting from the stored sales history. None of these exist in the submitted code.", SMALL);
-
-y += 0.15;
-y = heading(x3, y, "Project Repository");
-s.addText("github.com/Pranavxoxo/CSC6021-Restaurant-Manager",
-  { x: x3, y: y, w: CW, h: 0.55, fontSize: 22, bold: true, color: MAROO,
-    fontFace: "Consolas", isTextBox: true, margin: 0 });
-y = para(x3, y + 0.6, "Complete source, both UML diagrams, this poster, the slide deck, the performance log and the full commit history.", SMALL, MUTED);
-
 // ================================================================ COLUMN 4
 y = 6.2;
 const x4 = COLS[3];
@@ -221,18 +287,18 @@ y = heading(x4, y, "Performance");
   const data = [["n = 250", 0.0020, 0.0017], ["n = 1000", 0.0020, 0.0035], ["n = 4000", 0.0022, 0.0150]];
 
   s.addShape(pres.shapes.RECTANGLE, { x: cx, y: cy, w: cw, h: ch,
-    fill: { color: "FFFFFF" }, line: { color: RULE, width: 1 }, objectName: "chartFrame" });
+    fill: { color: CARD }, line: { color: CARD, width: 1 }, objectName: "chartFrame" });
 
   for (let i = 0; i <= 4; i++) {
     const gy = baseY - plotH * i / 4;
     s.addShape(pres.shapes.LINE, { x: cx + PAD_L, y: gy, w: plotW, h: 0,
-      line: { color: i === 0 ? BODY : "E4E4E4", width: i === 0 ? 1.5 : 1 }, objectName: "grid" + i });
+      line: { color: i === 0 ? INK : "E4E4E4", width: i === 0 ? 1.5 : 1 }, objectName: "grid" + i });
     s.addText((peak * i / 4).toFixed(3), { x: cx + 0.1, y: gy - 0.2, w: 1.2, h: 0.4,
-      fontSize: 15, color: MUTED, align: "right", valign: "middle", isTextBox: true, margin: 0 });
+      fontSize: 15, color: "5A6B7A", align: "right", valign: "middle", isTextBox: true, margin: 0 });
   }
   // kept inside the left gutter so it cannot collide with the legend
   s.addText("ms", { x: cx + 0.1, y: cy + 0.14, w: 1.25, h: 0.34,
-    fontSize: 14, color: MUTED, align: "right", isTextBox: true, margin: 0 });
+    fontSize: 14, color: "5A6B7A", align: "right", isTextBox: true, margin: 0 });
 
   const groupW = plotW / data.length, barW = groupW * 0.24;
   data.forEach(([label, hash, scan], i) => {
@@ -243,10 +309,10 @@ y = heading(x4, y, "Performance");
       s.addShape(pres.shapes.RECTANGLE, { x: bx, y: baseY - bh, w: barW, h: bh,
         fill: { color: colour }, line: { color: colour }, objectName: "bar" + i + j });
       s.addText(v.toFixed(4), { x: bx - 0.07, y: baseY - bh - 0.42, w: barW + 0.14, h: 0.36,
-        fontSize: 13, color: BODY, align: "center", isTextBox: true, margin: 0 });
+        fontSize: 13, color: INK, align: "center", isTextBox: true, margin: 0 });
     });
     s.addText(label, { x: gx - groupW / 2, y: baseY + 0.12, w: groupW, h: 0.45,
-      fontSize: 18, bold: true, color: BODY, align: "center", isTextBox: true, margin: 0 });
+      fontSize: 18, bold: true, color: INK, align: "center", isTextBox: true, margin: 0 });
   });
 
   [[MAROO, "HashMap lookup x1000  —  O(1) average"], ["1565A0", "Linear scan by status  —  O(n)"]]
@@ -255,7 +321,7 @@ y = heading(x4, y, "Performance");
       s.addShape(pres.shapes.RECTANGLE, { x: cx + PAD_L, y: ly, w: 0.26, h: 0.26,
         fill: { color: colour }, line: { color: colour }, objectName: "leg" + i });
       s.addText(text, { x: cx + PAD_L + 0.4, y: ly - 0.06, w: 8.5, h: 0.4,
-        fontSize: 16, color: BODY, valign: "middle", isTextBox: true, margin: 0 });
+        fontSize: 16, color: INK, valign: "middle", isTextBox: true, margin: 0 });
     });
 })(x4, y, CW, 6.4);
 
@@ -272,12 +338,12 @@ s.addTable([
   ["workflow_smoke — service flow, invariants", "34"],
   ["restaurant_smoke — ownership, undo, reports", "45"],
   ["persistence_smoke — round trip, corrupt files", "25"],
-], { x: x4, y: y, w: CW, colW: [8.5, 2.4], fontSize: 20, color: BODY, fontFace: "Calibri",
-     border: { type: "solid", color: RULE, pt: 1 }, fill: { color: "FFFFFF" },
+], { x: x4, y: y, w: CW, colW: [8.5, 2.4], fontSize: 20, color: INK, fontFace: "Calibri",
+     border: { type: "solid", color: "D5E2EE", pt: 1 }, fill: { color: CARD },
      rowH: 0.52, valign: "middle", margin: [0.04, 0.12, 0.04, 0.12] });
 y += 3.35;
 s.addText("149 checks   ·   0 bytes leaked   ·   0 warnings",
-  { x: x4, y: y, w: CW, h: 0.55, fontSize: 22, bold: true, color: GREEN, isTextBox: true, margin: 0 });
+  { x: x4, y: y, w: CW, h: 0.55, fontSize: 22, bold: true, color: "9BF0C0", isTextBox: true, margin: 0 });
 y += 0.8;
 
 y = heading(x4, y, "Conclusion and Lessons");
@@ -289,9 +355,18 @@ y = bullets(x4, y, [
 ], SMALL);
 
 
+y += 0.2;
+y = heading(x4, y, "Future Directions");
+y = para(x4, y, "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range queries over order times; a binary heap if true priority dispatch were ever needed; demand forecasting from the stored sales history. None of these exist in the submitted code.", SMALL);
+
+y += 0.15;
+y = heading(x4, y, "Project Repository");
+s.addText("github.com/Pranavxoxo/CSC6021-Restaurant-Manager",
+  { x: x4, y: y, w: CW, h: 0.55, fontSize: 21, bold: true, color: "FFD98A",
+    fontFace: "Consolas", isTextBox: true, margin: 0 });
 // ---------------------------------------------------------------- footer
 s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 35.1, w: 46.4, h: 0.04,
-  fill: { color: RULE }, line: { color: RULE }, objectName: "footRule" });
+  fill: { color: GREEN }, line: { color: GREEN }, objectName: "footRule" });
 s.addText("CSC-6021 Individual OOP Portfolio Project      ·      C++17, no Standard Library containers for domain data      ·      17 classes, 4 templated ADTs, ~5,600 lines, 149 tests",
   { x: 0.8, y: 35.25, w: 46.4, h: 0.5, fontSize: 19, color: MUTED, align: "center", isTextBox: true, margin: 0 });
 
