@@ -1,0 +1,92 @@
+{
+ "tests": [
+  "=== Cascading template: HashMap<int, Stack<string>> ===",
+  "  PASS  templated value stored by value",
+  "  PASS  nested structure is mutable in place",
+  "  PASS  original stack untouched (deep copy)",
+  "",
+  "149 checks across 5 suites - 0 leaks - 0 warnings"
+ ],
+ "menu": [
+  "  [ 101] Spicy Chicken Curry          $16.95   16m  FOOD       spice:***",
+  "  [ 102] Garden Salad                  $9.50    6m  FOOD       [veg]",
+  "  [ 103] Margherita Pizza             $13.75   11m  FOOD       [veg]",
+  "  [ 201] Iced Tea                      $3.75    2m  BEVERAGE   20oz",
+  "  [ 202] House Lager                   $6.50    1m  BEVERAGE   16oz  [21+]",
+  "  [ 301] Chef Tasting Plate           $18.00   10m  SPECIAL    -25%  8 left, u"
+ ],
+ "order": [
+  "smallest free table that fits: 5",
+  "-> opened order #5005 at table 5",
+  "-> added to order",
+  "-> ticket queued; kitchen now has 3"
+ ],
+ "fifo": [
+  "cooked: Ticket 9002  order #5003  P3   10m  1 item: Chef Tasting Plate x1     ",
+  "cooked: Ticket 9003  order #5004  P3    6m  1 item: Garden Salad x2           ",
+  "cooked: Ticket 9004  order #5005  P3   16m  1 item: Spicy Chicken Curry x2    ",
+  "",
+  "-> served",
+  "-> payment recorded and any table released"
+ ],
+ "bill": [
+  "Order #5005  DINE-IN  table 5  party of 4  server Maria  [PAID]",
+  "        2 x Spicy Chicken Curry          $16.95     $33.90",
+  "      Subtotal                             $33.90",
+  "      Tax                                   $3.47",
+  "      Gratuity                              $0.00",
+  "      TOTAL                                $37.37"
+ ],
+ "setter": [
+  "current: [ 101] Spicy Chicken Curry          $16.95   16m  FOOD       spice:**",
+  "updated: [ 101] Spicy Chicken Curry          $19.95   16m  FOOD       spice:**",
+  "",
+  "(entering a negative price is refused:",
+  " !! rejected: price must not be negative)"
+ ],
+ "report": [
+  "  SALES BY CATEGORY (paid orders only)",
+  "    food            $67.80",
+  "    beverage        $22.50",
+  "    special          $0.00",
+  "    net sales      $109.70",
+  "    tips            $22.00"
+ ],
+ "bad": [
+  "choose: abc",
+  "  !! 'abc' is not a whole number",
+  "choose: 99",
+  "  !! enter a number between 0 and 10",
+  "",
+  "(the menu re-asks; nothing crashes)"
+ ],
+ "perf": [
+  "OPERATION                RECORDS   ELAPSED ms",
+  "Hash lookup x1000            250       0.0018",
+  "Linear scan by status        250       0.0014",
+  "Hash lookup x1000           1000       0.0019",
+  "Linear scan by status       1000       0.0032",
+  "Hash lookup x1000           4000       0.0022",
+  "Linear scan by status       4000       0.0097"
+ ],
+ "hash": [
+  "  ORDER HASH TABLE",
+  "    entries       : 5",
+  "    buckets       : 101",
+  "    collisions    : 0",
+  "    longest chain : 1",
+  "    load factor   : 0.050"
+ ],
+ "reload": [
+  "  Loaded from data/",
+  "    menu items : 6",
+  "    tables     : 8",
+  "    orders     : 5",
+  "    payments   : 2",
+  "",
+  "Order #5005  DINE-IN  table 5  party of 4  server Maria  [PAID]",
+  "        2 x Spicy Chicken Curry          $16.95     $33.90",
+  "      Subtotal                             $33.90",
+  "      Tax                                   $3.47"
+ ]
+}

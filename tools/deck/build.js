@@ -82,7 +82,7 @@ s.addText([
   { text: "Concordia University Chicago  ·  Individual OOP Portfolio Project", options: { fontSize: 14, color: T.accent2 } },
 ], { placeholder: "body" });
 s.addShape(pres.shapes.RECTANGLE, { x: 0.95, y: 2.1, w: 1.5, h: 0.08, fill: { color: T.accent1 }, line: { color: T.accent1 }, objectName: "titleMark" });
-s.addNotes("Open here. Name, course, instructor. One sentence: the point of the project is not the restaurant, it is that every container holding domain data is one I wrote.");
+s.addNotes("Hi, I am Pranav. This is my individual OOP portfolio project for CSC-6021, Data Structures and Algorithms II, with Dr. Govindaswamy. My assigned domain was a restaurant table, order and kitchen queue manager. The point of the project is not the restaurant. It is that every container holding data in it - the queue, the stack, the hash table and the list - is one I wrote myself. No Standard Library container holds a single domain object.");
 
 // ---------------------------------------------------------------- problem
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Overview" });
@@ -105,7 +105,7 @@ card(s, 0.6, 4.72, 12.1, 1.55, { fill: T.lt2 });
 s.addText("The goal was not to use a library, but to build the containers underneath it.", { x: 0.95, y: 4.95, w: 11.4, h: 0.4, fontSize: 19, bold: true, color: T.accent1, isTextBox: true, margin: 0 });
 s.addText("Every structure holding domain data — the kitchen queue, the undo stack, the order index and the line-item list — is implemented from scratch and templated. No STL container holds a single domain object. All demonstration data is synthetic.",
   { x: 0.95, y: 5.4, w: 11.4, h: 0.8, fontSize: 13.5, color: T.dk2, isTextBox: true, margin: 0 });
-s.addNotes("Three queues of different shapes. That framing is why the project needs a queue, a stack and a hash table rather than one container.");
+s.addNotes("A restaurant floor is three queues of different shapes at the same time. Parties waiting for a table. Tickets waiting on the kitchen rail. Orders waiting to be paid. Each needs a different structure, and that is why the project needs more than one of them. Everything you will see is synthetic data - there is no real personal or payment information anywhere in this project.");
 
 
 // ================================================================ SECTION 2
@@ -114,6 +114,7 @@ pres.addSection({ title: "Design" });
 s = pres.addSlide({ masterName: "SECTION_DARK", sectionTitle: "Design" });
 s.addText("Design", { placeholder: "title" });
 s.addText("Architecture, the class model, and the four structures underneath it", { placeholder: "body" });
+s.addNotes("That covers the problem. Now the design: the architecture, the class model, and the four containers underneath them.");
 
 // ---------------------------------------------------------------- Figure 1
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Design" });
@@ -147,7 +148,7 @@ s.addText([
   { text: "That is why main() is four lines of wiring and the application is not inside it.", options: {} },
 ], { x: 10.6, y: 2.5, w: 1.98, h: 3.0, fontSize: 11.5, color: T.dk2, isTextBox: true, margin: 0 });
 s.addText("Full-resolution version: docs/diagrams/01-architecture-uml.svg", { x: 0.6, y: 6.5, w: 7, h: 0.3, fontSize: 10, italic: true, color: T.accent5, isTextBox: true, margin: 0 });
-s.addNotes("Point top to bottom. The sentence that matters: each layer depends only on the one beneath it, Restaurant never prints and MenuSystem never computes a total.");
+s.addNotes("This diagram is about layers, not classes. There are five, and each depends only on the one beneath it. The menu layer talks to the user. Restaurant holds all the state and all the rules. Below that the domain objects, then my four containers, then persistence and timing. The line that matters: Restaurant never prints anything, and MenuSystem never computes a total. Because of that split, main() is four lines of wiring instead of the whole application.");
 
 // ---------------------------------------------------------------- Figure 2
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Design" });
@@ -198,7 +199,7 @@ s.addText([
   { text: "Why clone() exists:  ", options: { bold: true, color: T.accent1 } },
   { text: "Restaurant owns raw MenuItem* and Order*, so it needs the Rule of Three. The copy constructor cannot copy the pointers — that is a double free — and cannot call a concrete constructor either, because it only has a base pointer. So every polymorphic class has a virtual clone(), and the copy asks each object to copy itself.", options: { color: T.dk2 } },
 ], { x: 0.9, y: 5.78, w: 11.5, h: 0.55, fontSize: 12, isTextBox: true, margin: 0 });
-s.addNotes("This is the design explanation to give if asked for one. Full class diagram with attributes, operations and multiplicities is docs/diagrams/02-class-uml.svg in the repo.");
+s.addNotes("Here is the class model. The hollow triangle points at the base class, so FoodItem, BeverageItem and SpecialItem inherit from MenuItem, and DineInOrder and TakeoutOrder inherit from Order. MenuItem and Order are italic, which in UML means abstract - they have pure virtual functions, so you can never create a MenuItem, only one of the concrete kinds. The filled diamond is composition and sits at the owner's end: Restaurant owns the orders, menu, tables and payments, and destroying it destroys all of them. One-dot-dot-star means one or more; zero-dot-dot-star means there may be none yet, which is true of orders at startup. And clone() exists because Restaurant owns raw base-class pointers, so its copy constructor cannot know which concrete constructor to call - it asks each object to copy itself.");
 
 // ---------------------------------------------------------------- the four ADTs
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Design" });
@@ -230,7 +231,7 @@ ds.forEach(([name, use, colour, why, big], i) => {
 });
 s.addText("Cascading templates:  HashMap<int, Stack<std::string>>  compiles and is exercised by the test suite.",
   { x: 0.6, y: 6.15, w: 12.1, h: 0.35, fontSize: 12.5, italic: true, color: T.accent1, isTextBox: true, margin: 0 });
-s.addNotes("If asked why a hash table and not a tree: lookup by id is the hot path, I do not need ordered traversal by id, so I paid nothing for ordering I was not using.");
+s.addNotes("A queue for the kitchen rail, because tickets cook in arrival order. A stack for undo, because only the newest action can safely be reversed - an older one may have been built on top of it. A hash table for looking orders up by id, because that happens constantly: in payment, in search and in every report. And a dynamic array for the line items on a bill. I used separate chaining rather than open addressing, because deletion just unlinks a node, with no tombstones to clean up.");
 
 // ---------------------------------------------------------------- C++ feature map
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Design" });
@@ -257,7 +258,7 @@ feat.forEach(([name, body, example], i) => {
   s.addText(example, { x: 8.75, y, w: 3.75, h: 0.64, fontSize: 10.5, color: C.text1,
     fontFace: "Consolas", valign: "middle", isTextBox: true, margin: 0 });
 });
-s.addNotes("Do not read this slide out. Point at two rows: const correctness and the cascading template. The right-hand column is where to look in the code if asked.");
+s.addNotes("This maps each required feature to where it lives in the code. I will point at two rather than read the slide. Const correctness: every getter and every query a report uses is const. And cascading templates: a HashMap whose value type is itself another template, a Stack of strings - which I show compiling in the demonstration.");
 
 // ---------------------------------------------------------------- polymorphism
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Design" });
@@ -288,7 +289,7 @@ s.addText([
   { text: "The point:  ", options: { bold: true, color: T.accent1 } },
   { text: "adding a fourth kind of menu item or a third kind of order means writing one new class. No call site changes, because no call site ever asks what type it is holding.", options: { color: T.dk2 } },
 ], { x: 0.9, y: 5.72, w: 11.5, h: 0.6, fontSize: 13, isTextBox: true, margin: 0 });
-s.addNotes("Read one row out loud rather than all six. The 20oz drink is the clearest: one menu row covers every size.");
+s.addNotes("Every row here is the same line of code running against a different concrete type. Take the second one: a twenty-ounce drink prices at three seventy-five instead of three dollars, because BeverageItem overrides sellingPrice and adds a twenty-five percent size upcharge. One menu row covers every size. The caller holds a MenuItem pointer and never asks what type it really has.");
 
 // ================================================================ SECTION 3
 pres.addSection({ title: "Evidence" });
@@ -330,7 +331,7 @@ card(s, 7.7, 4.05, 5.0, 1.85, { fill: T.lt2 });
 s.addText("Why this is O(1) on average", { x: 7.95, y: 4.22, w: 4.5, h: 0.35, fontSize: 14, bold: true, color: C.text1, isTextBox: true, margin: 0 });
 s.addText("The cost is one modulo plus the length of one chain. Load factor is held under 0.75 by rehashing, so chains stay short — the measured longest chain here is 1. If every key collided the chain would be length n and lookup would degrade to O(n), which is why the program reports longestChain() rather than asserting O(1).",
   { x: 7.95, y: 4.6, w: 4.5, h: 1.2, fontSize: 11, color: T.dk2, isTextBox: true, margin: 0 });
-s.addNotes("This is the worked trace the brief asks for. Walk the four steps, then point at the bucket listing on the right.");
+s.addNotes("A worked trace of a single hash lookup. Hash the key - integer ids hash to themselves, so the work is in the modulo. Take it modulo one hundred and one, which is prime, so consecutive order ids spread across buckets instead of clustering. Walk the short chain in that bucket comparing keys. Then either return a reference, or throw out_of_range - the caller never receives a null pointer it forgot to check.");
 
 // ---------------------------------------------------------------- persistence
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
@@ -367,7 +368,7 @@ s.addText([
 
 s.addText("Five CSV files — meta, menu, tables, orders, payments. The format is documented in the README.",
   { x: 7.6, y: 5.78, w: 5.1, h: 0.5, fontSize: 11.5, italic: true, color: T.accent5, isTextBox: true, margin: 0 });
-s.addNotes("Demo beat: save, exit, relaunch, pull the paid order back up and show the same totals to the cent.");
+s.addNotes("Five CSV files. Money is stored as an integer number of cents, never a double, because nought point one zero has no exact binary representation and a bill summed in doubles drifts. Line items load onto an order before its status is applied, because a paid order refuses new items - the same guard that protects it at runtime would otherwise reject its own saved data. And a failed load clears the restaurant rather than leaving half a file in memory, naming the file and line that failed.");
 
 // ---------------------------------------------------------------- performance
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
@@ -409,7 +410,7 @@ s.addText("A fast lookup does not demonstrate O(1) — it is consistent with O(1
 
 s.addText("Measured with std::chrono on synthetic data in a throwaway restaurant · results appended to data/performance.log · hash diagnostics report buckets, collisions and longest chain",
   { x: 0.6, y: 5.62, w: 12.1, h: 0.6, fontSize: 11.5, italic: true, color: T.accent5, isTextBox: true, margin: 0 });
-s.addNotes("Say the key line out loud: the timing does not prove the complexity class, it is consistent with it. Then show menu 8 option 6 for the hash diagnostics.");
+s.addNotes("Three dataset sizes - two hundred and fifty, a thousand, four thousand. Sixteen times the data from first to last. The hash lookup stays essentially flat. The linear scan grows roughly ninefold, in step with n. Now the important part: this does not prove the hash table is O(1). It is consistent with O(1). What supports the claim is the shape of the two curves as n grows, which is why the suite runs at several sizes rather than one, and why the linear scan is there deliberately as the contrast case.");
 
 // ---------------------------------------------------------------- testing
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
@@ -439,7 +440,7 @@ s.addTable(suites, {
 });
 s.addText("make tests  builds and runs all five suites · leaks --atExit confirms the Rule of Three on every owning class",
   { x: 0.6, y: 6.1, w: 12.1, h: 0.4, fontSize: 11.5, italic: true, color: T.accent5, isTextBox: true, margin: 0 });
-s.addNotes("Run make tests live if there is time. It takes about two seconds.");
+s.addNotes("A hundred and forty-nine checks across five suites. Zero bytes leaked, confirmed with the leaks tool, and zero warnings under -Wall and -Wextra. The suites cover the containers themselves, the polymorphism, the full service workflow, the ownership rules on the composition root, and the persistence round trip including deliberately corrupted files.");
 
 // ---------------------------------------------------------------- bug story
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
@@ -480,7 +481,93 @@ s.addText([
   { text: "Fix:  ", options: { bold: true, color: T.accent4 } },
   { text: "none in the code — the queue was right and the refusal was correct. The script now drains the rail and uses the moment to show that FIFO does not care who is watching.", options: { color: T.dk2 } },
 ], { x: 7.1, y: 4.62, w: 5.3, h: 1.0, fontSize: 12, isTextBox: true, margin: 0 });
-s.addNotes("The second one is the better story: a failing step that turned out to be the data structure behaving correctly. Say that the lesson was to test the demonstration, not just the code.");
+s.addNotes("Two things went wrong that are worth showing. The compiler caught the first: I was catching logic_error before invalid_argument, and because invalid_argument derives from logic_error the second handler could never run. The second was not a code bug at all. Running my own demonstration, the serve step failed - because the kitchen queue was correctly cooking an older ticket first. The queue was right and my script was wrong. The lesson was to test the demonstration, not only the code.");
+
+
+// ================================================================ SECTION: DEMONSTRATION
+// Every terminal block below is real output, captured from a run of the
+// finished build and stored in demo_capture.json beside this script.
+const CAP = require("./demo_capture.json");
+
+pres.addSection({ title: "Demonstration" });
+
+function demoSlide(title, keys, block, caption, note) {
+  const d = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Demonstration" });
+  d.addText(title, { placeholder: "title" });
+
+  if (keys) {
+    d.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 1.3, w: 12.1, h: 0.52, rectRadius: 0.05,
+      fill: { color: T.lt2 }, line: { color: T.lt2 }, objectName: "keys" });
+    d.addText([{ text: "Keys:  ", options: { bold: true, color: T.accent1 } },
+               { text: keys, options: { color: C.text1, fontFace: "Consolas" } }],
+      { x: 0.85, y: 1.3, w: 11.6, h: 0.52, fontSize: 13, valign: "middle", isTextBox: true, margin: 0 });
+  }
+  const top = keys ? 2.0 : 1.35;
+  const h = Math.min(3.9, block.length * 0.265 + 0.5);
+  d.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: top, w: 12.1, h, rectRadius: 0.05,
+    fill: { color: "1C1714" }, line: { color: "1C1714" }, objectName: "term" });
+  d.addText(block.map((t, i) => ({
+      text: t || " ",
+      options: { breakLine: i < block.length - 1,
+                 color: t.indexOf("!!") >= 0 ? "E8A09A"
+                      : (t.indexOf("->") === 0 || t.indexOf("PASS") >= 0 ? "9FD9A7" : "D8E2EC") },
+    })),
+    { x: 0.85, y: top + 0.18, w: 11.6, h: h - 0.36, fontSize: 12.5, fontFace: "Consolas",
+      isTextBox: true, margin: 0, lineSpacingMultiple: 1.0 });
+
+  card(d, 0.6, top + h + 0.22, 12.1, 6.35 - (top + h + 0.22), { fill: T.lt2 });
+  d.addText(caption, { x: 0.9, y: top + h + 0.4, w: 11.5, h: 6.1 - (top + h + 0.22),
+    fontSize: 13.5, color: T.dk2, isTextBox: true, margin: 0 });
+  d.addNotes(note);
+  return d;
+}
+
+let dv = pres.addSlide({ masterName: "SECTION_DARK", sectionTitle: "Demonstration" });
+dv.addText("Demonstration", { placeholder: "title" });
+dv.addText("The finished program, running. Every screen that follows is real captured output.", { placeholder: "body" });
+dv.addNotes("Now the program itself. Everything on the next nine slides is real output captured from a run of the finished build - the same commands anyone can run from the repository.");
+
+demoSlide("Build and test", "make clean && make && make tests", CAP.tests,
+  "A full rebuild produces no warnings under -Wall -Wextra, and the five test suites run in about two seconds. The block above is from ds_smoke: a HashMap whose value type is itself a Stack - the cascading template - instantiated and proved to deep-copy correctly.",
+  "A full rebuild, zero warnings under -Wall and -Wextra, then the test suites. The block on screen is from the data-structure suite. That is the cascading template the brief asks for - a HashMap whose value type is itself another template, a Stack of strings. It is not just declared somewhere; it is instantiated, and the test proves the nested stack deep-copies rather than sharing memory. A hundred and forty-nine checks across five suites, and zero leaks.");
+
+demoSlide("Polymorphism, visible in the output", "3 -> 5   (Search / View -> show the whole menu)", CAP.menu,
+  "Iced Tea lists at $3.00 and prints $3.75, because BeverageItem::sellingPrice adds a 25% upcharge above 16oz. The Chef Tasting Plate lists at $24.00 and prints $18.00, because SpecialItem::sellingPrice subtracts its discount. Garden Salad prints its list price, because FoodItem does not override it.",
+  "Look at three rows here. Iced Tea's list price is three dollars but it prints three seventy-five, because it is a twenty-ounce drink and BeverageItem overrides sellingPrice to add a twenty-five percent size upcharge. The Chef Tasting Plate lists at twenty-four and prints eighteen, because SpecialItem subtracts its discount. The Garden Salad prints its list price, because FoodItem does not override the method at all. That is one call - item arrow sellingPrice - through a MenuItem pointer. Base class MenuItem; derived classes FoodItem, BeverageItem and SpecialItem. The calling code never asks what type it is holding.");
+
+demoSlide("Creating a record and sending it to the kitchen",
+  "1 -> 5  (open dine-in)    then    2 -> 1  (add item)    2  (send to kitchen)", CAP.order,
+  "The program suggests the smallest free table that fits the party, so a party of two is not given the eight-top a later group will need. Adding the item and sending the order to the kitchen each report what happened.",
+  "A party of four. The program suggests table five - the smallest free table that fits. That is deliberate: a party of two should not be given the eight-top that a later group will need. Then two portions of the curry are added to the order, and the order is sent to the kitchen. The rail now holds three tickets, because the seeded data already had two waiting.");
+
+demoSlide("The kitchen queue is strictly FIFO", "2 -> 3   (cook next ticket), three times", CAP.fifo,
+  "The first cook does NOT serve the order just created - tickets 9002 and 9003 were already waiting. The rail is a plain FIFO queue: the oldest ticket leaves first regardless of who is watching. Only the third cook reaches order 5005, which can then be served and paid.",
+  "This is the part worth watching. The first cook did not serve the order I had just created. Two tickets were already ahead of it, and the rail is strict FIFO - the oldest ticket leaves first regardless of who is watching. Mine waits its turn, and only the third cook reaches it. Then it can be served and paid, and the table is released automatically. If I had tried to serve it early the program would have refused, which is the right behaviour.");
+
+demoSlide("One overloaded operator prints the whole bill", "3 -> 1   (Search / View -> order by id)", CAP.bill,
+  "Header, line items, subtotal, tax, service charge and total all come from a single operator<< on Order (src/Order.cpp, line 140). The header line is virtual: a takeout order prints a customer and a pickup time where this one prints a table and a server.",
+  "That entire bill - the header, the line items, the subtotal, the tax, the service charge and the total - comes from a single overloaded operator<<, in Order.cpp at line one hundred and forty. The header line itself is virtual, so a takeout order prints a customer name and a pickup time where this dine-in order prints a table and a server. Same operator, different header, decided at runtime.");
+
+demoSlide("Getters, and a setter that validates", "4 -> 1   (Update -> change a menu item price)", CAP.setter,
+  "The before and after lines are produced by the getters. setBasePrice does not simply assign: it throws on a negative price (src/MenuItem.cpp, line 44). Every attribute in the project is private, so this is the only way in - which is what encapsulation actually buys.",
+  "The before and after lines here come from the getters. The change goes through setBasePrice, which does not simply assign - it validates, and throws if the price is negative. That is in MenuItem.cpp at line forty-four. Every attribute in this project is private, so a setter is the only way in. That is what encapsulation actually buys you: an invariant that cannot be broken from outside the class.");
+
+demoSlide("Reports", "6 -> 5   (Reports -> all four)", CAP.report,
+  "Four reports: the floor plan, sales by category, the top items ranked by revenue, and the kitchen rail. The ranked report uses the templated ArrayList's merge sort, which is stable, so items with equal revenue keep their insertion order.",
+  "Four reports. The floor plan, sales broken down by category, the top items ranked by revenue, and the current kitchen rail. The ranked one is worth a word: it sorts with the merge sort inside my templated ArrayList, which is stable, so two items with the same revenue keep their original order rather than swapping unpredictably.");
+
+demoSlide("Invalid input does not crash the program", "type  abc  at the menu, then  99", CAP.bad,
+  "Every prompt reads a whole line and parses it, rather than reading straight into an integer. A stray letter therefore cannot leave the input stream in a failed state and spin the menu forever - the classic console-program bug. The prompt simply re-asks.",
+  "Two bad inputs: letters where a number belongs, and a number out of range. Neither crashes and neither hangs. Every prompt in this program reads a whole line and parses it, instead of reading straight into an integer. A stray letter therefore cannot leave the input stream in a failed state and spin the menu forever, which is the classic bug in console programs. It simply asks again.");
+
+demoSlide("Timing, and what it does not prove", "8 -> 1   (Performance -> standard suite)",
+  CAP.perf.concat([""]).concat(CAP.hash),
+  "Sixteen times the data from the first run to the last. The hash lookup stays essentially flat; the linear scan grows roughly ninefold, in step with n. The diagnostics below report the real worst case: while the longest chain stays small, lookup behaves like O(1).",
+  "Three dataset sizes - sixteen times the data from the first to the last. The hash lookup barely moves. The linear scan grows about ninefold, roughly in step with n. Now the important part. This does not prove the hash table is order one. It is consistent with order one. What supports the claim is the shape of the two curves as n grows, which is why the suite runs at several sizes rather than one, and why the linear scan is included deliberately as the contrast case. Underneath, the diagnostics report buckets, collisions and the longest chain - and the longest chain is the real worst case. While it stays small, lookup behaves like order one. If it grew towards n, the table would be degenerating into a linked list.");
+
+demoSlide("Persistence survives a restart", "7 -> 1  (save)   0  (exit)   ./bin/restaurant   3 -> 1", CAP.reload,
+  "The program was closed and relaunched between these two blocks. Startup reports exactly what it loaded, and the order reloads with identical totals - to the cent, because money is stored as an integer number of cents rather than a double.",
+  "Between the top of this screen and the bottom, the program was closed and started again. On startup it reports exactly what it loaded - six menu items, eight tables, five orders, two payments. Then the same order is pulled back up, and the totals are identical to the cent. That is because money is stored as an integer number of cents, never as a double. Nought point one zero has no exact binary representation, so a bill summed in doubles drifts a cent at a time; cents reload exactly.");
 
 // ---------------------------------------------------------------- poster
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Evidence" });
@@ -521,7 +608,7 @@ s.addText([
 ], { x: 10.1, y: 2.0, w: 2.4, h: 3.6, fontSize: 11.5, color: T.dk2, isTextBox: true, margin: 0 });
 s.addText("This slide is a schematic of the poster layout — the printable A0 file is docs/poster.svg in the repository.",
   { x: 0.6, y: 6.1, w: 12.1, h: 0.4, fontSize: 11, italic: true, color: T.accent5, isTextBox: true, margin: 0 });
-s.addNotes("Show for about fifteen seconds. The real poster is the SVG in the repo; open it from there if the instructor wants a closer look.");
+s.addNotes("The poster covers the same material on one sheet, and it is in the repository alongside both UML diagrams and this deck.");
 
 // ================================================================ SECTION 4
 pres.addSection({ title: "Close" });
@@ -549,7 +636,7 @@ s.addText([
   { text: "What I would improve next:  ", options: { bold: true, color: T.accent1 } },
   { text: "escape CSV fields instead of stripping commas; let the hash table shrink after a large dataset is cleared; and add a shape-aware layout check to the diagram generators so a clipped label fails the build rather than the eye.", options: { color: T.dk2 } },
 ], { x: 0.9, y: 6.46, w: 11.5, h: 0.5, fontSize: 12, isTextBox: true, margin: 0 });
-s.addNotes("The improvement line at the bottom is required by the brief - do not skip it.");
+s.addNotes("Four things I took from building this. Storing money as a double would have been the quietest bug in the project. Catch order is not cosmetic - a derived exception type has to be caught before its base. Owning polymorphic pointers forces a virtual clone, because the copy constructor only has a base pointer. And there is no free data structure, only a choice about where you put the cost: kitchen escalation is O(n) on purpose so the common dequeue stays O(1).");
 
 // ---------------------------------------------------------------- closing
 s = pres.addSlide({ masterName: "TITLE_DARK", sectionTitle: "Close" });
@@ -561,12 +648,12 @@ s.addText([
   { text: "Pranav Anil Singh  ·  CSC-6021  ·  Dr. Victor Govindaswamy  ·  Concordia University Chicago", options: { fontSize: 12.5, color: T.accent5 } },
 ], { placeholder: "body" });
 s.addShape(pres.shapes.RECTANGLE, { x: 0.95, y: 2.1, w: 1.5, h: 0.08, fill: { color: T.accent1 }, line: { color: T.accent1 }, objectName: "endMark" });
-s.addNotes("Hand back to questions. The four most likely: why a hash table over a tree, what the worst case is, why it is not a priority queue, and show me where you need the Rule of Three.");
+s.addNotes("That is the project. The repository holds the full source, both UML diagrams, the poster, this deck, the performance log and the commit history. Thank you for watching - the links are in the description.");
 
 // ---------------------------------------------------------------- write
 (async () => {
   await pres.writeFile({ fileName: "CSC6021-Restaurant-Manager.pptx" });
-  const { applyTheme } = require(process.env.SKILL + "/scripts/apply_theme.js");
+  const { applyTheme } = require("./apply_theme.js");
   await applyTheme("CSC6021-Restaurant-Manager.pptx", THEME);
   console.log("deck written and theme applied");
 })();

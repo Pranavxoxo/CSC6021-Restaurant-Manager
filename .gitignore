@@ -14,3 +14,9 @@ data/test/
 node_modules/
 package-lock.json
 package.json
+
+# personal presentation prep - kept locally, not part of the submitted project
+docs/DEMO-SCRIPT.md
+docs/YOUTUBE-SCRIPT.md
+docs/VIDEO-NARRATION.md
+docs/UML-EXPLANATION.md

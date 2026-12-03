@@ -5,12 +5,13 @@ Regenerates `docs/CSC6021-Restaurant-Manager.pptx`.
 ```bash
 cd tools/deck
 npm install pptxgenjs
-SKILL=<path to the pptx skill> NODE_PATH=$PWD/node_modules node build.js
+node build.js
 python3 qa.py CSC6021-Restaurant-Manager.pptx
 ```
 
-- `theme.js` — the Terracotta Service palette and fonts, applied to the deck theme
-  so colours can be changed in one place.
+- `theme.js` — the palette and fonts.
+- `apply_theme.js` — writes that palette into the deck's theme part, which
+  pptxgenjs cannot do itself, so colours live in one place.
 - `build.js` — thirteen slides across four layouts and four sections. The two UML
   figures are drawn as **native PowerPoint shapes**, not images, so they stay sharp
   at any zoom and can be edited in PowerPoint.
