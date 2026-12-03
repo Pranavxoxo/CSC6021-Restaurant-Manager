@@ -29,53 +29,63 @@ s.addImage({ path: "image1.jpg", x: 40.8, y: 0.4, w: 6.7, h: 4.3 });
 s.addImage({ path: "image4.jpeg", x: 7.2, y: 1.6, w: 2.0, h: 2.6 });
 s.addImage({ path: "image4.jpeg", x: 37.6, y: 1.6, w: 2.0, h: 2.6 });
 
+s.addShape(pres.shapes.RECTANGLE, { x: 9.5, y: 0.35, w: 27.8, h: 4.35,
+  fill: { color: GREEN }, line: { color: GREEN }, objectName: "titleBand" });
 s.addText("Restaurant Table, Order & Kitchen Queue Manager",
-  { x: 9.6, y: 0.35, w: 27.6, h: 2.3, fontSize: 60, bold: true, color: INK,
+  { x: 9.8, y: 0.6, w: 27.2, h: 1.9, fontSize: 54, bold: true, color: "FFFFFF",
     align: "center", valign: "middle", isTextBox: true, margin: 0 });
 s.addText("A menu-driven C++ application built on four hand-written templated data structures",
-  { x: 9.6, y: 2.55, w: 27.6, h: 0.8, fontSize: 28, italic: true, color: MAROO,
-    align: "center", isTextBox: true, margin: 0 });
-s.addText("PRANAV ANIL SINGH      Faculty Advisor: Dr. Victor Govindaswamy      CSC-6021 Data Structures and Algorithms II      Concordia University Chicago",
-  { x: 9.6, y: 3.45, w: 27.6, h: 0.8, fontSize: 23, bold: true, color: BODY,
-    align: "center", isTextBox: true, margin: 0 });
+  { x: 9.8, y: 2.55, w: 27.2, h: 0.65, fontSize: 25, italic: true, color: "EAF7EE",
+    align: "center", valign: "middle", isTextBox: true, margin: 0 });
+s.addText("PRANAV ANIL SINGH      ·      Faculty Advisor: Dr. Victor Govindaswamy      ·      CSC-6021 Data Structures and Algorithms II",
+  { x: 9.8, y: 3.24, w: 27.2, h: 0.55, fontSize: 21, bold: true, color: "FFFFFF",
+    align: "center", valign: "middle", isTextBox: true, margin: 0 });
+s.addText("Concordia University Chicago",
+  { x: 9.8, y: 3.82, w: 27.2, h: 0.5, fontSize: 20, color: "EAF7EE",
+    align: "center", valign: "middle", isTextBox: true, margin: 0 });
 s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 5.5, w: 46.4, h: 0.06,
   fill: { color: MAROO }, line: { color: MAROO }, objectName: "headRule" });
 
 // ---------------------------------------------------------------- helpers
 let secN = 0;
 function heading(x, y, text) {
-  s.addText(text, { x, y, w: CW, h: 0.75, fontSize: HEAD, bold: true, color: MAROO,
-    isTextBox: true, margin: 0, objectName: "h" + (++secN) });
-  return y + 0.85;
+  // The template marks every section with a solid green bar, not a bare word.
+  // That bar is what visually separates one section from the next.
+  s.addShape(pres.shapes.RECTANGLE, { x, y, w: CW, h: 0.82,
+    fill: { color: GREEN }, line: { color: GREEN },
+    objectName: "bar" + (++secN) });
+  s.addText(text, { x: x + 0.22, y, w: CW - 0.44, h: 0.82, fontSize: HEAD, bold: true,
+    color: "FFFFFF", valign: "middle", isTextBox: true, margin: 0 });
+  return y + 1.02;
 }
 function para(x, y, text, size, colour) {
   size = size || TEXT;
-  const perLine = (CW * 72) / (size * 0.54);
+  const perLine = (CW * 72) / (size * 0.485);
   const lines = Math.max(1, Math.ceil(text.length / perLine));
-  const h = lines * size * 1.34 / 72 + 0.14;
+  const h = lines * size * 1.26 / 72 + 0.10;
   s.addText(text, { x, y, w: CW, h, fontSize: size, color: colour || BODY,
-    isTextBox: true, margin: 0 });
-  return y + h + 0.16;
+    isTextBox: true, margin: 0, fit: "shrink" });
+  return y + h + 0.20;
 }
 function bullets(x, y, items, size) {
   size = size || TEXT;
   let yy = y;
   items.forEach(t => {
-    const perLine = (CW * 72 - 40) / (size * 0.54);
+    const perLine = (CW * 72 - 40) / (size * 0.485);
     const lines = Math.max(1, Math.ceil(t.length / perLine));
-    const h = lines * size * 1.34 / 72 + 0.12;
-    s.addShape(pres.shapes.OVAL, { x: x + 0.06, y: yy + 0.13, w: 0.16, h: 0.16,
+    const h = lines * size * 1.26 / 72 + 0.10;
+    s.addShape(pres.shapes.OVAL, { x: x + 0.06, y: yy + 0.21, w: 0.17, h: 0.17,
       fill: { color: GREEN }, line: { color: GREEN }, objectName: "b" + (secN) + yy });
     s.addText(t, { x: x + 0.42, y: yy, w: CW - 0.42, h, fontSize: size, color: BODY,
-      isTextBox: true, margin: 0 });
-    yy += h + 0.14;
+      isTextBox: true, margin: 0, fit: "shrink" });
+    yy += h + 0.22;
   });
   return yy + 0.06;
 }
 function label(x, y, text) {
-  s.addText(text, { x, y, w: CW, h: 0.55, fontSize: SUB, bold: true, color: PURPL,
+  s.addText(text, { x, y, w: CW, h: 0.58, fontSize: SUB, bold: true, color: MAROO,
     isTextBox: true, margin: 0 });
-  return y + 0.6;
+  return y + 0.64;
 }
 function terminal(x, y, lines, size) {
   size = size || 20;
@@ -187,6 +197,17 @@ y = terminal(x3, y, [
   "  longest chain 1   load factor 0.040",
 ], 19);
 
+y += 0.25;
+y = heading(x3, y, "Future Directions");
+y = para(x3, y, "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range queries over order times; a binary heap if true priority dispatch were ever needed; demand forecasting from the stored sales history. None of these exist in the submitted code.", SMALL);
+
+y += 0.15;
+y = heading(x3, y, "Project Repository");
+s.addText("github.com/Pranavxoxo/CSC6021-Restaurant-Manager",
+  { x: x3, y: y, w: CW, h: 0.55, fontSize: 22, bold: true, color: MAROO,
+    fontFace: "Consolas", isTextBox: true, margin: 0 });
+y = para(x3, y + 0.6, "Complete source, both UML diagrams, this poster, the slide deck, the performance log and the full commit history.", SMALL, MUTED);
+
 // ================================================================ COLUMN 4
 y = 6.2;
 const x4 = COLS[3];
@@ -267,12 +288,6 @@ y = bullets(x4, y, [
   "Kitchen escalation is O(n) on purpose so the common dequeue stays O(1). There is no free structure, only a choice about where the cost goes.",
 ], SMALL);
 
-y += 0.1;
-y = heading(x4, y, "Future Directions");
-y = para(x4, y, "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range queries over order times; a binary heap if true priority dispatch were ever needed; demand forecasting from the stored sales history. None of these exist in the submitted code.", SMALL);
-y = label(x4, y, "Project repository");
-s.addText("github.com/Pranavxoxo/CSC6021-Restaurant-Manager",
-  { x: x4, y: y, w: CW, h: 0.5, fontSize: 21, color: PURPL, fontFace: "Consolas", isTextBox: true, margin: 0 });
 
 // ---------------------------------------------------------------- footer
 s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 35.1, w: 46.4, h: 0.04,

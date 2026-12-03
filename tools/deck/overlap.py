@@ -42,9 +42,9 @@ for sn in slides:
 
     # text whose estimated height exceeds its own box
     for s in texts:
-        per = max(1.0, (s["w"]*72.0)/(s["sz"]*0.52))
+        per = max(1.0, (s["w"]*72.0)/(s["sz"]*0.48))
         lines = max(1, -(-len(s["text"])//int(per)))
-        need = lines * s["sz"] * 1.25 / 72.0
+        need = lines * s["sz"] * 1.28 / 72.0
         if need > s["h"] * 1.18:
             total += 1
             print("  slide %-2d TEXT TOO TALL  needs %.2f\" in %.2f\" : %s"
