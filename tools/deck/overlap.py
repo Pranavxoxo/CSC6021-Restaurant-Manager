@@ -40,6 +40,27 @@ for sn in slides:
                     print("  slide %-2d TEXT OVERLAP %.2fx%.2f in : %-34s | %-34s"
                           % (num, ox, oy, a["text"][:34], b["text"][:34]))
 
+    # text that escapes the container panel it is supposed to sit inside.
+    # Containers are the large text-free rectangles; a caption leaking past
+    # one is invisible to a shape-vs-shape or shape-vs-slide check.
+    panels = [sh for sh in shapes if not sh["text"] and sh["w"] > 6 and sh["h"] > 6]
+    for t in texts:
+        host = None
+        for pn in panels:
+            if (t["x"] >= pn["x"] - 0.4 and t["x"] + t["w"] <= pn["x"] + pn["w"] + 0.4
+                    and t["y"] >= pn["y"] - 0.4):
+                host = pn
+                break
+        if host is None:
+            continue
+        per = max(1.0, (t["w"]*72.0)/(t["sz"]*0.48))
+        lines = max(1, -(-len(t["text"])//int(per)))
+        bottom = t["y"] + max(t["h"], lines * t["sz"] * 1.28 / 72.0)
+        if bottom > host["y"] + host["h"] - 0.08:
+            total += 1
+            print("  slide %-2d ESCAPES PANEL  text ends %.2f\", panel ends %.2f\" : %s"
+                  % (num, bottom, host["y"] + host["h"], t["text"][:42]))
+
     # text whose estimated height exceeds its own box
     for s in texts:
         per = max(1.0, (s["w"]*72.0)/(s["sz"]*0.48))

@@ -8,8 +8,8 @@ pres.title  = "Restaurant Table, Order and Kitchen Queue Manager";
 
 const BLUE  = "0060C2";   // the template master's background (accent6)
 const INK   = "111111";   // text on white cards
-const BODY  = "F4F8FC";   // body text on the blue ground
-const MUTED = "C3D6EA";
+const BODY  = "1A1A1A";   // body text, on the white column panels
+const MUTED = "55636F";
 const CARD  = "FFFFFF";
 const MAROO = "7B1E3A";   // CSC CUC cougar maroon
 const PURPL = "6B2FA0";   // CSC CUC purple
@@ -18,7 +18,7 @@ const RULE  = "9FC2E4";
 const PANEL = "F4F2F7";
 const TERM  = "14110F";
 
-const HEAD = 36, SUB = 30, TEXT = 27, SMALL = 23;
+const HEAD = 36, SUB = 30, TEXT = 29, SMALL = 24;
 const COLS = [0.8, 12.6, 24.4, 36.2];
 const CW   = 10.9;
 
@@ -48,16 +48,27 @@ s.addText("Concordia University Chicago",
 s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 5.5, w: 46.4, h: 0.06,
   fill: { color: GREEN }, line: { color: GREEN }, objectName: "headRule" });
 
+// Four white column panels on the blue ground - the reference poster's
+// structure. Every heading bar and paragraph sits inside one of these.
+const PANEL_TOP = 6.05, PANEL_BOT = 34.75, PAD = 0.22;
+COLS.forEach((cx, i) => {
+  s.addShape(pres.shapes.RECTANGLE, {
+    x: cx - PAD, y: PANEL_TOP, w: CW + PAD * 2, h: PANEL_BOT - PANEL_TOP,
+    fill: { color: CARD }, line: { color: "D7E3EE", width: 1 },
+    objectName: "panel" + i,
+  });
+});
+
 // ---------------------------------------------------------------- helpers
 let secN = 0;
 function heading(x, y, text) {
   // The template marks every section with a solid green bar, not a bare word.
   // That bar is what visually separates one section from the next.
-  s.addShape(pres.shapes.RECTANGLE, { x, y, w: CW, h: 0.82,
+  s.addShape(pres.shapes.RECTANGLE, { x: x - PAD, y, w: CW + PAD * 2, h: 0.82,
     fill: { color: GREEN }, line: { color: GREEN },
     objectName: "bar" + (++secN) });
-  s.addText(text, { x: x + 0.22, y, w: CW - 0.44, h: 0.82, fontSize: HEAD, bold: true,
-    color: "FFFFFF", valign: "middle", isTextBox: true, margin: 0 });
+  s.addText(text, { x: x - PAD, y, w: CW + PAD * 2, h: 0.82, fontSize: HEAD, bold: true,
+    color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 0 });
   return y + 1.02;
 }
 function para(x, y, text, size, colour) {
@@ -66,7 +77,7 @@ function para(x, y, text, size, colour) {
   const lines = Math.max(1, Math.ceil(text.length / perLine));
   const h = lines * size * 1.26 / 72 + 0.10;
   s.addText(text, { x, y, w: CW, h, fontSize: size, color: colour || BODY,
-    isTextBox: true, margin: 0, fit: "shrink" });
+    isTextBox: true, margin: 0, fit: "shrink", valign: "top" });
   return y + h + 0.20;
 }
 function bullets(x, y, items, size) {
@@ -76,16 +87,18 @@ function bullets(x, y, items, size) {
     const perLine = (CW * 72 - 40) / (size * 0.485);
     const lines = Math.max(1, Math.ceil(t.length / perLine));
     const h = lines * size * 1.26 / 72 + 0.10;
-    s.addShape(pres.shapes.OVAL, { x: x + 0.06, y: yy + 0.21, w: 0.17, h: 0.17,
+    // centre the dot on the first line, whatever the type size
+    const dotD = Math.max(0.13, size * 0.0062);
+    s.addShape(pres.shapes.OVAL, { x: x + 0.06, y: yy + size * 1.26 / 144 + 0.055 - dotD / 2, w: dotD, h: dotD,
       fill: { color: GREEN }, line: { color: GREEN }, objectName: "b" + (secN) + yy });
     s.addText(t, { x: x + 0.42, y: yy, w: CW - 0.42, h, fontSize: size, color: BODY,
-      isTextBox: true, margin: 0, fit: "shrink" });
+      isTextBox: true, margin: 0, fit: "shrink", valign: "top" });
     yy += h + 0.22;
   });
   return yy + 0.06;
 }
 function label(x, y, text) {
-  s.addText(text, { x, y, w: CW, h: 0.58, fontSize: SUB, bold: true, color: "FFD98A",
+  s.addText(text, { x, y, w: CW, h: 0.58, fontSize: SUB, bold: true, color: MAROO,
     isTextBox: true, margin: 0 });
   return y + 0.64;
 }
@@ -108,7 +121,7 @@ function terminal(x, y, lines, size) {
 function classDiagram(x, y) {
   const card = (bx, by, bw, bh, name, sub, italic, edge) => {
     s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by, w: bw, h: bh, rectRadius: 0.03,
-      fill: { color: CARD }, line: { color: edge || "8FB6D8", width: 2 },
+      fill: { color: "F7FAFC" }, line: { color: edge || "7FA8CC", width: 2 },
       objectName: "uml" + bx + by });
     s.addText([
       { text: name + (sub ? "\n" : ""), options: { bold: true, italic: !!italic, fontSize: bw < 3 ? 17 : 21, color: INK } },
@@ -118,7 +131,7 @@ function classDiagram(x, y) {
   };
   const line = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE,
     { x: Math.min(x1,x2), y: Math.min(y1,y2), w: Math.abs(x2-x1), h: Math.abs(y2-y1),
-      line: { color: "CFE2F3", width: 1.75,
+      line: { color: "9FB8CC", width: 1.75,
               beginArrowType: "none", endArrowType: "none" },
       flipH: (x2 < x1), objectName: "uline" + x1 + y1 });
 
@@ -154,7 +167,7 @@ function classDiagram(x, y) {
     line(kx + kw / 2, kidY, px, baseY + 1.22);
     if (i === 0 || i === 3) {
       s.addShape(pres.shapes.ISOSCELES_TRIANGLE, { x: px - 0.18, y: baseY + 1.0, w: 0.36, h: 0.26,
-        fill: { color: CARD }, line: { color: "CFE2F3", width: 1.75 }, objectName: "tri" + i });
+        fill: { color: "FFFFFF" }, line: { color: "9FB8CC", width: 1.75 }, objectName: "tri" + i });
     }
   });
 
@@ -192,6 +205,15 @@ y = bullets(x1, y, [
   "const correctness — every getter and every query a report uses is const; read-only parameters are const references.",
 ]);
 
+y += 0.3;
+y = heading(x1, y, "Conclusion and Lessons");
+y = bullets(x1, y, [
+  "Storing money as a double would have been the quietest bug in the project; integer cents removed a whole class of error before it happened.",
+  "invalid_argument derives from logic_error, so catching the base first made the derived handler unreachable. The compiler found it, not a test.",
+  "Owning polymorphic pointers forces a virtual clone(): the copier only has a base pointer and cannot know which constructor to call.",
+  "Kitchen escalation is O(n) on purpose so the common dequeue stays O(1). There is no free structure, only a choice about where the cost goes.",
+], 22);
+
 // ================================================================ COLUMN 2
 y = 6.2;
 const x2 = COLS[1];
@@ -219,7 +241,7 @@ const layers = [
 layers.forEach(([name, body, colour], i) => {
   const ly = y + i * 1.62;
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: x2, y: ly, w: CW, h: 1.36, rectRadius: 0.03,
-    fill: { color: CARD }, line: { color: colour, width: 2.5 }, objectName: "arch" + i });
+    fill: { color: "F7FAFC" }, line: { color: colour, width: 2.5 }, objectName: "arch" + i });
   s.addText(name, { x: x2 + 0.25, y: ly + 0.1, w: CW - 0.5, h: 0.42, fontSize: 22, bold: true,
     color: colour, isTextBox: true, margin: 0 });
   s.addText(body, { x: x2 + 0.25, y: ly + 0.5, w: CW - 0.5, h: 0.8, fontSize: 19, color: "3A4A58",
@@ -287,7 +309,7 @@ y = heading(x4, y, "Performance");
   const data = [["n = 250", 0.0020, 0.0017], ["n = 1000", 0.0020, 0.0035], ["n = 4000", 0.0022, 0.0150]];
 
   s.addShape(pres.shapes.RECTANGLE, { x: cx, y: cy, w: cw, h: ch,
-    fill: { color: CARD }, line: { color: CARD, width: 1 }, objectName: "chartFrame" });
+    fill: { color: CARD }, line: { color: "E6EDF3", width: 1 }, objectName: "chartFrame" });
 
   for (let i = 0; i <= 4; i++) {
     const gy = baseY - plotH * i / 4;
@@ -346,13 +368,6 @@ s.addText("149 checks   ·   0 bytes leaked   ·   0 warnings",
   { x: x4, y: y, w: CW, h: 0.55, fontSize: 22, bold: true, color: "9BF0C0", isTextBox: true, margin: 0 });
 y += 0.8;
 
-y = heading(x4, y, "Conclusion and Lessons");
-y = bullets(x4, y, [
-  "Storing money as a double would have been the quietest bug in the project; integer cents removed a whole class of error before it happened.",
-  "invalid_argument derives from logic_error, so catching the base first made the derived handler unreachable. The compiler found it, not a test.",
-  "Owning polymorphic pointers forces a virtual clone(): the copier only has a base pointer and cannot know which constructor to call.",
-  "Kitchen escalation is O(n) on purpose so the common dequeue stays O(1). There is no free structure, only a choice about where the cost goes.",
-], SMALL);
 
 
 y += 0.2;
@@ -362,13 +377,13 @@ y = para(x4, y, "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range quer
 y += 0.15;
 y = heading(x4, y, "Project Repository");
 s.addText("github.com/Pranavxoxo/CSC6021-Restaurant-Manager",
-  { x: x4, y: y, w: CW, h: 0.55, fontSize: 21, bold: true, color: "FFD98A",
+  { x: x4, y: y, w: CW, h: 0.55, fontSize: 21, bold: true, color: MAROO,
     fontFace: "Consolas", isTextBox: true, margin: 0 });
 // ---------------------------------------------------------------- footer
 s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 35.1, w: 46.4, h: 0.04,
   fill: { color: GREEN }, line: { color: GREEN }, objectName: "footRule" });
 s.addText("CSC-6021 Individual OOP Portfolio Project      ·      C++17, no Standard Library containers for domain data      ·      17 classes, 4 templated ADTs, ~5,600 lines, 149 tests",
-  { x: 0.8, y: 35.25, w: 46.4, h: 0.5, fontSize: 19, color: MUTED, align: "center", isTextBox: true, margin: 0 });
+  { x: 0.8, y: 35.25, w: 46.4, h: 0.5, fontSize: 19, color: "CFE0F0", align: "center", isTextBox: true, margin: 0 });
 
 (async () => {
   await pres.writeFile({ fileName: "ACCA-Poster-Restaurant-Manager.pptx" });
