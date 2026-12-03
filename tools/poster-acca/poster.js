@@ -118,71 +118,101 @@ function terminal(x, y, lines, size) {
 // Compact UML class diagram, drawn as shapes so it is sharp at poster size.
 // Shows only what the notation questions are about: the two hierarchies, the
 // composition root that owns them, and the templated containers underneath.
+// Compact UML class diagram, in the same notation as the submitted draw.io
+// pages: a name compartment and a member compartment per class, UML signature
+// style, {abstract} and {override} markers, filled diamonds for composition and
+// hollow triangles for generalisation.
 function classDiagram(x, y) {
-  const card = (bx, by, bw, bh, name, sub, italic, edge) => {
-    s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: bx, y: by, w: bw, h: bh, rectRadius: 0.03,
-      fill: { color: "F7FAFC" }, line: { color: edge || "7FA8CC", width: 2 },
-      objectName: "uml" + bx + by });
+  const umlBox = (bx, by, bw, name, sub, members, edge, italic, rowH) => {
+    rowH = rowH || 0.30;
+    const titleH = sub ? 0.86 : 0.62;
+    const h = titleH + members.length * rowH + 0.16;
+    s.addShape(pres.shapes.RECTANGLE, { x: bx, y: by, w: bw, h, rectRadius: 0,
+      fill: { color: CARD }, line: { color: edge, width: 2 }, objectName: "umlb" + bx + by });
+    s.addShape(pres.shapes.RECTANGLE, { x: bx, y: by, w: bw, h: titleH,
+      fill: { color: "DCE9F5" }, line: { color: edge, width: 2 }, objectName: "umlt" + bx + by });
     s.addText([
-      { text: name + (sub ? "\n" : ""), options: { bold: true, italic: !!italic, fontSize: bw < 3 ? 17 : 21, color: INK } },
-      { text: sub || "", options: { fontSize: bw < 3 ? 12.5 : 15, color: "5A6B7A" } },
-    ], { x: bx + 0.1, y: by, w: bw - 0.2, h: bh, align: "center", valign: "middle",
+      { text: name + (sub ? "\n" : ""), options: { bold: true, italic: !!italic, fontSize: 17, color: INK } },
+      { text: sub || "", options: { fontSize: 12, color: "5A6B7A" } },
+    ], { x: bx + 0.08, y: by, w: bw - 0.16, h: titleH, align: "center", valign: "middle",
          isTextBox: true, margin: 0 });
+    members.forEach((m, i) => {
+      s.addText(m, { x: bx + 0.14, y: by + titleH + 0.06 + i * rowH, w: bw - 0.28, h: rowH,
+        fontSize: 12.5, fontFace: "Consolas", color: INK, valign: "middle",
+        isTextBox: true, margin: 0 });
+    });
+    return h;
   };
-  const line = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE,
-    { x: Math.min(x1,x2), y: Math.min(y1,y2), w: Math.abs(x2-x1), h: Math.abs(y2-y1),
-      line: { color: "9FB8CC", width: 1.75,
-              beginArrowType: "none", endArrowType: "none" },
-      flipH: (x2 < x1), objectName: "uline" + x1 + y1 });
+  const link = (x1, y1, x2, y2) => s.addShape(pres.shapes.LINE,
+    { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1),
+      line: { color: "7F97AC", width: 1.6 }, flipH: (x2 < x1),
+      objectName: "ul" + x1 + y1 });
+  const diamond = (dx, dy) => s.addShape(pres.shapes.DIAMOND,
+    { x: dx - 0.15, y: dy, w: 0.3, h: 0.2, fill: { color: "0B3A66" },
+      line: { color: "0B3A66" }, objectName: "ud" + dx + dy });
+  const triangle = (tx, ty) => s.addShape(pres.shapes.ISOSCELES_TRIANGLE,
+    { x: tx - 0.17, y: ty, w: 0.34, h: 0.24, fill: { color: CARD },
+      line: { color: "7F97AC", width: 1.6 }, objectName: "ut" + tx + ty });
 
-  // composition root
-  card(x + 2.3, y, 6.3, 0.9, "Restaurant", "composition root · owns every domain object", false, GREEN);
+  let yy = y;
+  const rootH = umlBox(x + 1.9, yy, 7.1, "Restaurant", "composition root",
+    ["- ordersById_: HashMap<int, Order*>",
+     "- kitchenLine_: Queue<KitchenTicket>",
+     "+ getName() const: const string&",
+     "+ setName(name: const string&): void",
+     "+ payOrder(id: int, tip: Money): bool"], GREEN);
 
-  // the two abstract bases
-  const baseY = y + 1.55;
-  card(x,       baseY, 5.25, 1.0, "MenuItem", "abstract · virtual sellingPrice, clone", true, "C98A2E");
-  card(x + 5.65, baseY, 5.25, 1.0, "Order",    "abstract · virtual total, serviceCharge", true, "C98A2E");
+  const baseY = yy + rootH + 0.75;
+  const bw = 5.3;
+  const mH = umlBox(x, baseY, bw, "MenuItem", "abstract",
+    ["- basePrice_: Money",
+     "+ getName() const: const string&",
+     "+ setBasePrice(p: const Money&): void",
+     "+ sellingPrice() const: Money {virtual}",
+     "+ clone() const: MenuItem* {abstract}"], "C98A2E", true);
+  umlBox(x + bw + 0.3, baseY, bw, "Order", "abstract",
+    ["- lines_: ArrayList<OrderLine>",
+     "+ getOrderId() const: int",
+     "+ setStatus(s: OrderStatus): void",
+     "+ total() const: Money {virtual}",
+     "+ clone() const: Order* {abstract}"], "C98A2E", true);
 
-  // filled diamonds at the owner's end = composition
-  [[x + 2.62, "1..*"], [x + 8.28, "0..*"]].forEach(([dx, mult], i) => {
-    line(x + (i ? 6.6 : 4.6), y + 0.9, dx, baseY);
-    s.addShape(pres.shapes.DIAMOND, { x: dx - 0.17, y: y + 0.98, w: 0.34, h: 0.24,
-      fill: { color: "0B3A66" }, line: { color: "0B3A66" }, objectName: "dia" + i });
-    s.addText(mult, { x: dx + 0.2, y: y + 0.95, w: 0.9, h: 0.3, fontSize: 14,
+  // composition, diamond at the owner's end
+  [[x + 2.65, "1..*"], [x + 8.25, "0..*"]].forEach(([dx, mult], i) => {
+    link(x + (i ? 6.6 : 4.6), yy + rootH, dx, baseY);
+    diamond(dx, yy + rootH + 0.04);
+    s.addText(mult, { x: dx + 0.18, y: yy + rootH + 0.02, w: 0.9, h: 0.26, fontSize: 12,
       color: MUTED, isTextBox: true, margin: 0 });
   });
 
-  // derived classes, with a hollow triangle pointing at the parent
-  const kidY = baseY + 1.75;
+  const kidY = baseY + mH + 0.75;
   const kids = [
-    [x,        1.68, "FoodItem",     "spice adds prep"],
-    [x + 1.80, 1.68, "BeverageItem", "size upcharge"],
-    [x + 3.60, 1.65, "SpecialItem",  "discount"],
-    [x + 5.65, 2.55, "DineInOrder",  "18% gratuity"],
-    [x + 8.35, 2.55, "TakeoutOrder", "packaging fee"],
+    [x,          1.68, "FoodItem",     "+ prepMinutes() {override}"],
+    [x + 1.81,   1.68, "BeverageItem", "+ sellingPrice() {override}"],
+    [x + 3.62,   1.68, "SpecialItem",  "+ sellingPrice() {override}"],
+    [x + 5.60,   2.6,  "DineInOrder",  "+ serviceCharge() {override}"],
+    [x + 8.30,   2.6,  "TakeoutOrder", "+ serviceCharge() {override}"],
   ];
-  kids.forEach(([kx, kw, name, sub], i) => {
-    card(kx, kidY, kw, 1.02, name, sub, false, "8FB6D8");
-    const px = (i < 3) ? x + 2.62 : x + 8.28;
-    line(kx + kw / 2, kidY, px, baseY + 1.22);
-    if (i === 0 || i === 3) {
-      s.addShape(pres.shapes.ISOSCELES_TRIANGLE, { x: px - 0.18, y: baseY + 1.0, w: 0.36, h: 0.26,
-        fill: { color: "FFFFFF" }, line: { color: "9FB8CC", width: 1.75 }, objectName: "tri" + i });
-    }
+  kids.forEach(([kx, kw, name, member], i) => {
+    umlBox(kx, kidY, kw, name, null, [member], "7FA8CC", false, 0.56);
+    const px = (i < 3) ? x + 2.65 : x + 8.25;
+    link(kx + kw / 2, kidY, px, baseY + mH + 0.24);
+    if (i === 0 || i === 3) triangle(px, baseY + mH);
   });
 
-  // the containers everything is stored in
-  const tY = kidY + 1.35;
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: tY, w: CW, h: 0.95, rectRadius: 0.03,
+  const tY = kidY + 1.56;
+  s.addShape(pres.shapes.RECTANGLE, { x, y: tY, w: CW, h: 0.92,
     fill: { color: "0B3A66" }, line: { color: "0B3A66" }, objectName: "umlT" });
   s.addText([
-    { text: "Queue<T>   Stack<T>   HashMap<K,V>   ArrayList<T>\n", options: { bold: true, fontSize: 19, color: "FFFFFF" } },
-    { text: "all templated · all Rule of Three · HashMap<int, Stack<string>> is the cascading case", options: { fontSize: 14, color: "BBD6EE" } },
-  ], { x: x + 0.15, y: tY, w: CW - 0.3, h: 0.95, align: "center", valign: "middle", isTextBox: true, margin: 0 });
+    { text: "Queue<T>   Stack<T>   HashMap<K,V>   ArrayList<T>\n", options: { bold: true, fontSize: 18, color: "FFFFFF" } },
+    { text: "all templated, all Rule of Three  ·  HashMap<int, Stack<string>> is the cascading case", options: { fontSize: 13, color: "BBD6EE" } },
+  ], { x: x + 0.15, y: tY, w: CW - 0.3, h: 0.92, align: "center", valign: "middle", isTextBox: true, margin: 0 });
 
-  s.addText("italic = abstract      hollow triangle = inheritance, pointing at the parent      filled diamond = composition, at the owner's end      1..* = one or more",
-    { x, y: tY + 1.05, w: CW, h: 0.6, fontSize: 14, color: MUTED, isTextBox: true, margin: 0 });
-  return tY + 1.75;
+  s.addText("italic = abstract   ·   hollow triangle = generalisation, pointing at the parent   ·   "
+    + "filled diamond = composition, at the owner's end   ·   1..* one or more   ·   "
+    + "{virtual} may be overridden, {abstract} must be",
+    { x, y: tY + 1.02, w: CW, h: 0.62, fontSize: 12.5, color: MUTED, isTextBox: true, margin: 0 });
+  return tY + 1.78;
 }
 
 // ================================================================ COLUMN 1
@@ -276,26 +306,6 @@ y = terminal(x3, y, [
   "   overwritten by accident",
 ]);
 
-y += 0.2;
-y = heading(x3, y, "The Application Running");
-y = terminal(x3, y, [
-  "Order #5002  DINE-IN  table 12  party of 8",
-  "  server Andre  [PAID]",
-  "   8 x Chef Tasting Plate  $18.00  $144.00",
-  "  Subtotal                        $144.00",
-  "  Tax                              $14.76",
-  "  Gratuity  (18%, party of 8)      $25.92",
-  "  TOTAL                           $184.68",
-  "",
-  "KITCHEN RAIL (2 waiting, FIFO)",
-  "  Ticket 9002  order #5003  P3  10m",
-  "  Ticket 9003  order #5004  P3   6m",
-  "",
-  "ORDER HASH TABLE",
-  "  buckets 101   collisions 0",
-  "  longest chain 1   load factor 0.040",
-], 19);
-
 // ================================================================ COLUMN 4
 y = 6.2;
 const x4 = COLS[3];
@@ -371,8 +381,27 @@ y += 0.8;
 
 
 y += 0.2;
+y = heading(x4, y, "The Application Running");
+y = terminal(x4, y, [
+  "Order #5002  DINE-IN  table 12  party of 8",
+  "  server Andre  [PAID]",
+  "   8 x Chef Tasting Plate  $18.00  $144.00",
+  "  Subtotal                        $144.00",
+  "  Tax                              $14.76",
+  "  Gratuity  (18%, party of 8)      $25.92",
+  "  TOTAL                           $184.68",
+  "",
+  "KITCHEN RAIL (2 waiting, FIFO)",
+  "  Ticket 9002  order #5003  P3  10m",
+  "",
+  "ORDER HASH TABLE",
+  "  buckets 101   collisions 0",
+  "  longest chain 1   load factor 0.040",
+], 18);
+
+y += 0.2;
 y = heading(x4, y, "Future Directions");
-y = para(x4, y, "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range queries over order times; a binary heap if true priority dispatch were ever needed; demand forecasting from the stored sales history. None of these exist in the submitted code.", SMALL);
+y = para(x4, y, "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range queries over order times; a binary heap if true priority dispatch were needed. Neither exists in the submitted code.", SMALL);
 
 y += 0.15;
 y = heading(x4, y, "Project Repository");
