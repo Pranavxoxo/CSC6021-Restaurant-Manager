@@ -150,9 +150,9 @@ def build():
     text(MARGIN, 176, "A menu-driven C++ application built on four hand-written templated data structures",
          size=32, fill="#9fb3c8")
     text(MARGIN, 248, "Pranav Anil Singh", size=34, fill="#ffffff", weight="700")
-    text(MARGIN + 380, 248, "CSC-6021 Data Structures and Algorithms II   |   Instructor: Dr. Victor Govindaswamy",
+    text(MARGIN + 380, 248, "A portfolio project in modern C++",
          size=28, fill="#9fb3c8")
-    text(W - MARGIN, 248, "Concordia University Chicago", size=28, fill="#9fb3c8", anchor="end")
+    text(W - MARGIN, 248, "", size=28, fill="#9fb3c8", anchor="end")
 
     x1 = MARGIN
     x2 = MARGIN + COLW + GUTTER
@@ -340,7 +340,7 @@ def build():
         text(x3 + 26, iy, value, size=20, fill=colour, family=MONO); iy += 36
 
     parts.append(f'<line x1="{MARGIN}" y1="{H-70}" x2="{W-MARGIN}" y2="{H-70}" stroke="{RULE}" stroke-width="1.5"/>')
-    text(MARGIN, H - 34, "CSC-6021 Individual OOP Portfolio Project   |   C++17, no STL containers for domain data   |   "
+    text(MARGIN, H - 34, "C++17, no STL containers for domain data   |   "
                          "17 classes, 4 templated ADTs, ~5,600 lines", size=22, fill=MUTED)
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" '

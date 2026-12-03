@@ -26,7 +26,7 @@ static void seed(Restaurant& r) {
 
 int main() {
     std::cout << "=== Setup ===\n";
-    Restaurant bistro("Concordia Bistro");
+    Restaurant bistro("The Copper Pan");
     seed(bistro);
     check(bistro.menuSize() == 4,  "four menu items loaded");
     check(bistro.tableCount() == 6, "six tables on the floor");

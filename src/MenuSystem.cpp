@@ -836,8 +836,7 @@ void MenuSystem::adminMenu() {
                 }
             } else if (choice == 5) {
                 out_ << "\n  Restaurant Table, Order & Kitchen Queue Manager\n"
-                     << "  CSC-6021 Data Structures and Algorithms II - OOP Portfolio Project\n"
-                     << "  Pranav Anil Singh, Concordia University Chicago\n\n"
+                     << "  Pranav Anil Singh\n\n"
                      << "  Custom structures : Queue, Stack, HashMap, ArrayList (all templated)\n"
                      << "  Kitchen rail      : Queue<KitchenTicket>        FIFO\n"
                      << "  Undo history      : Stack<ActionRecord>         LIFO\n"

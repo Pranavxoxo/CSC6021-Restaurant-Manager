@@ -1,5 +1,5 @@
 # Restaurant Table, Order & Kitchen Queue Manager
-# CSC-6021 - Pranav Anil Singh
+# Pranav Anil Singh
 #
 #   make          build the application  -> bin/restaurant
 #   make tests    build and run every test suite

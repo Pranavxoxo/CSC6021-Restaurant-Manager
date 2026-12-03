@@ -1,7 +1,6 @@
 /*
  * Restaurant Table, Order & Kitchen Queue Manager
- * CSC-6021 Data Structures and Algorithms II - Individual OOP Portfolio Project
- * Pranav Anil Singh, Concordia University Chicago
+ * Pranav Anil Singh
  *
  * main() deliberately does almost nothing: it wires the four layers together
  * and hands control to the menu. Every rule lives in Restaurant, every file
@@ -17,7 +16,7 @@
 
 int main() {
     try {
-        Restaurant     restaurant("Concordia Bistro");
+        Restaurant     restaurant("The Copper Pan");
         Persistence    store("data");
         PerformanceLog perfLog("data/performance.log");
         MenuSystem     ui(restaurant, store, perfLog);

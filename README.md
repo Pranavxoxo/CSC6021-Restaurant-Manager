@@ -1,10 +1,6 @@
 # Restaurant Table, Order & Kitchen Queue Manager
 
 **Pranav Anil Singh**
-CSC-6021 — Data Structures and Algorithms II
-Instructor: Dr. Victor Govindaswamy
-Concordia University Chicago
-Individual OOP Portfolio Project
 
 ## Project links
 

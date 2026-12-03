@@ -25,7 +25,7 @@ int main() {
     ::system(("rm -f " + dir + "/*.csv").c_str());
 
     std::cout << "=== Build, save ===\n";
-    Restaurant original("Concordia Bistro");
+    Restaurant original("The Copper Pan");
     original.addMenuItem(new FoodItem(101,     "Spicy Chicken Curry", Money(16,95), 14, false, 3));
     original.addMenuItem(new BeverageItem(201, "Iced Tea",            Money(3,00),   2, 20, false));
     original.addMenuItem(new SpecialItem(301,  "Chef Tasting Plate",  Money(24,00), 12, 25.0, 8, "21:00"));
@@ -55,7 +55,7 @@ int main() {
     Restaurant reloaded("placeholder");
     PersistenceReport loaded = store.loadAll(reloaded);
     check(loaded.succeeded,                  std::string("load succeeded: ") + loaded.message);
-    check(reloaded.getName() == "Concordia Bistro", "restaurant name restored");
+    check(reloaded.getName() == "The Copper Pan", "restaurant name restored");
     check(reloaded.menuSize() == 3,          "3 menu items restored");
     check(reloaded.tableCount() == 6,        "6 tables restored");
     check(reloaded.orderCount() == 2,        "2 orders restored");

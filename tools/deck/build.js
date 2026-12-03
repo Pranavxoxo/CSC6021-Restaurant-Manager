@@ -6,7 +6,7 @@ pres.layout = "LAYOUT_WIDE";            // 13.3 x 7.5 inches - set BEFORE any sl
 pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.author = "Pranav Anil Singh";
 pres.title  = "Restaurant Table, Order and Kitchen Queue Manager";
-pres.subject = "CSC-6021 Individual OOP Portfolio Project";
+pres.subject = "C++ portfolio project";
 
 const C = pres.SchemeColor;
 const T = THEME.colors;
@@ -30,7 +30,7 @@ pres.defineSlideMaster({
   objects: [
     { placeholder: { options: { name: "title", type: "title", x: 0.6, y: 0.42, w: 12.1, h: 0.72,
         fontSize: 32, bold: true, color: C.text1, align: "left", valign: "middle" }, text: " " } },
-    { text: { text: "Pranav Anil Singh  |  CSC-6021  |  Restaurant Table, Order & Kitchen Queue Manager",
+    { text: { text: "Pranav Anil Singh  |  Restaurant Table, Order & Kitchen Queue Manager",
         options: { x: 0.6, y: 6.92, w: 10.2, h: 0.3, fontSize: 10, color: T.accent5, isTextBox: true, margin: 0 } } },
   ],
   slideNumber: { x: 12.1, y: 6.92, w: 0.6, h: 0.3, align: "right", fontSize: 10, color: T.accent5 },
@@ -78,11 +78,10 @@ s.addText("Restaurant Table, Order & Kitchen Queue Manager", { placeholder: "tit
 s.addText([
   { text: "A menu-driven C++17 application built on four hand-written templated data structures", options: { breakLine: true, fontSize: 17, color: "E8DCD6" } },
   { text: "Pranav Anil Singh", options: { breakLine: true, bold: true, fontSize: 16, color: C.background1 } },
-  { text: "CSC-6021 Data Structures and Algorithms II  ·  Instructor: Dr. Victor Govindaswamy", options: { breakLine: true, fontSize: 14, color: T.accent2 } },
-  { text: "Concordia University Chicago  ·  Individual OOP Portfolio Project", options: { fontSize: 14, color: T.accent2 } },
+  { text: "A portfolio project in modern C++", options: { fontSize: 14, color: T.accent2 } },
 ], { placeholder: "body" });
 s.addShape(pres.shapes.RECTANGLE, { x: 0.95, y: 2.1, w: 1.5, h: 0.08, fill: { color: T.accent1 }, line: { color: T.accent1 }, objectName: "titleMark" });
-s.addNotes("Hi, I am Pranav. This is my individual OOP portfolio project for CSC-6021, Data Structures and Algorithms II, with Dr. Govindaswamy. My assigned domain was a restaurant table, order and kitchen queue manager. The point of the project is not the restaurant. It is that every container holding data in it - the queue, the stack, the hash table and the list - is one I wrote myself. No Standard Library container holds a single domain object.");
+s.addNotes("Hi, I am Pranav. This is a portfolio project of mine: a restaurant table, order and kitchen queue manager. The point of the project is not the restaurant. It is that every container holding data in it - the queue, the stack, the hash table and the list - is one I wrote myself. No Standard Library container holds a single domain object.");
 
 // ---------------------------------------------------------------- problem
 s = pres.addSlide({ masterName: "CONTENT", sectionTitle: "Overview" });
@@ -581,7 +580,7 @@ const panels = [
 s.addShape(pres.shapes.RECTANGLE, { x: 3.65, y: 1.32, w: 6.0, h: 4.6, fill: { color: C.background1 }, line: { color: "D8CFC6", width: 1.5 }, objectName: "posterSheet" });
 s.addShape(pres.shapes.RECTANGLE, { x: 3.65, y: 1.32, w: 6.0, h: 0.62, fill: { color: T.accent6 }, line: { color: T.accent6 }, objectName: "posterHead" });
 s.addText("Restaurant Table, Order & Kitchen Queue Manager", { x: 3.8, y: 1.38, w: 5.7, h: 0.28, fontSize: 11, bold: true, color: C.background1, isTextBox: true, margin: 0 });
-s.addText("Pranav Anil Singh  ·  CSC-6021  ·  Concordia University Chicago", { x: 3.8, y: 1.64, w: 5.7, h: 0.24, fontSize: 8, color: T.accent2, isTextBox: true, margin: 0 });
+s.addText("Pranav Anil Singh", { x: 3.8, y: 1.64, w: 5.7, h: 0.24, fontSize: 8, color: T.accent2, isTextBox: true, margin: 0 });
 panels.forEach(([label, colour], i) => {
   const x = 3.82 + (i % 3) * 1.95;
   const y = 2.08 + Math.floor(i / 3) * 1.26;
@@ -645,7 +644,7 @@ s.addText([
   { text: "Restaurant Table, Order & Kitchen Queue Manager", options: { breakLine: true, bold: true, fontSize: 17, color: C.background1 } },
   { text: "17 classes  ·  4 templated containers  ·  5,300 lines  ·  149 tests  ·  0 leaks  ·  0 warnings", options: { breakLine: true, fontSize: 14, color: T.accent2 } },
   { text: "github.com/Pranavxoxo/CSC6021-Restaurant-Manager", options: { breakLine: true, fontSize: 14, color: "E8DCD6", fontFace: "Consolas" } },
-  { text: "Pranav Anil Singh  ·  CSC-6021  ·  Dr. Victor Govindaswamy  ·  Concordia University Chicago", options: { fontSize: 12.5, color: T.accent5 } },
+  { text: "Pranav Anil Singh", options: { fontSize: 12.5, color: T.accent5 } },
 ], { placeholder: "body" });
 s.addShape(pres.shapes.RECTANGLE, { x: 0.95, y: 2.1, w: 1.5, h: 0.08, fill: { color: T.accent1 }, line: { color: T.accent1 }, objectName: "endMark" });
 s.addNotes("That is the project. The repository holds the full source, both UML diagrams, the poster, this deck, the performance log and the commit history. Thank you for watching - the links are in the description.");

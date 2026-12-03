@@ -59,7 +59,7 @@ private:
     void copyFrom(const Restaurant& other);    // deep copy via clone()
 
 public:
-    explicit Restaurant(const std::string& name = "Concordia Bistro");
+    explicit Restaurant(const std::string& name = "The Copper Pan");
     Restaurant(const Restaurant& other);       // copy constructor (deep)
     Restaurant& operator=(const Restaurant& other);
     ~Restaurant();

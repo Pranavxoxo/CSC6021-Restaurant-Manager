@@ -12,7 +12,7 @@
   </marker>
 </defs>
 <text x="28" y="36" font-size="19" font-weight="700" fill="#1f2933">Figure 2 - UML Class Diagram</text>
-<text x="28" y="56" font-size="12" fill="#5c6b7a">Restaurant Table, Order &amp; Kitchen Queue Manager  |  CSC-6021  |  Pranav Anil Singh</text>
+<text x="28" y="56" font-size="12" fill="#5c6b7a">Restaurant Table, Order &amp; Kitchen Queue Manager  |  Pranav Anil Singh</text>
 <line x1="28" y1="68" x2="1672" y2="68" stroke="#9aa5b1" stroke-width="1"/>
 <rect x="600" y="92" width="500" height="158" rx="7" fill="#e9f6ec" stroke="#4e9a63" stroke-width="1.6"/>
 <text x="850.0" y="111" text-anchor="middle" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="13" font-weight="700" font-style="normal" fill="#1f2933">Restaurant</text>

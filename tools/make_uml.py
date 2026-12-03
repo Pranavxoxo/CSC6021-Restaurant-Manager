@@ -228,7 +228,7 @@ def architecture():
     body = "\n".join(b)
     return svg(W, H, body,
                "Figure 1 - Organisational / System Architecture",
-               "Restaurant Table, Order & Kitchen Queue Manager  |  CSC-6021  |  Pranav Anil Singh  "
+               "Restaurant Table, Order & Kitchen Queue Manager  |  Pranav Anil Singh  "
                "|  arrows point from the user of a component to the component it depends on")
 
 
@@ -422,7 +422,7 @@ def class_diagram():
 
     return svg(W, H, "\n".join(b),
                "Figure 2 - UML Class Diagram",
-               "Restaurant Table, Order & Kitchen Queue Manager  |  CSC-6021  |  Pranav Anil Singh")
+               "Restaurant Table, Order & Kitchen Queue Manager  |  Pranav Anil Singh")
 
 
 if __name__ == "__main__":

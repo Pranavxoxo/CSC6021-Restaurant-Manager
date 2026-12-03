@@ -3,8 +3,8 @@
 <text x="90" y="118" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="76" font-weight="700" fill="#ffffff" text-anchor="start">Restaurant Table, Order &amp; Kitchen Queue Manager</text>
 <text x="90" y="176" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="32" font-weight="400" fill="#9fb3c8" text-anchor="start">A menu-driven C++ application built on four hand-written templated data structures</text>
 <text x="90" y="248" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="34" font-weight="700" fill="#ffffff" text-anchor="start">Pranav Anil Singh</text>
-<text x="470" y="248" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#9fb3c8" text-anchor="start">CSC-6021 Data Structures and Algorithms II   |   Instructor: Dr. Victor Govindaswamy</text>
-<text x="2294" y="248" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#9fb3c8" text-anchor="end">Concordia University Chicago</text>
+<text x="470" y="248" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#9fb3c8" text-anchor="start">A portfolio project in modern C++</text>
+<text x="2294" y="248" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="28" font-weight="400" fill="#9fb3c8" text-anchor="end"></text>
 <rect x="90" y="360" width="698" height="582" rx="14" fill="#eef4fb" stroke="#3f7bc0" stroke-width="2"/>
 <rect x="90" y="360" width="698" height="62" rx="14" fill="#3f7bc0"/>
 <rect x="90" y="400" width="698" height="22" fill="#3f7bc0"/>
@@ -263,4 +263,4 @@
 <text x="1620" y="2652" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="700" fill="#172030" text-anchor="start">YouTube demo</text>
 <text x="1620" y="2681" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">(link added after upload)</text>
 <line x1="90" y1="3300" x2="2294" y2="3300" stroke="#c3ccd6" stroke-width="1.5"/>
-<text x="90" y="3336" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">CSC-6021 Individual OOP Portfolio Project   |   C++17, no STL containers for domain data   |   17 classes, 4 templated ADTs, ~5,600 lines</text></svg>
+<text x="90" y="3336" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">C++17, no STL containers for domain data   |   17 classes, 4 templated ADTs, ~5,600 lines</text></svg>
