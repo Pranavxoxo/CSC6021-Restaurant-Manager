@@ -335,7 +335,7 @@ def build():
     iy += 20
     for label, value, colour in (
             ("GitHub", "github.com/Pranavxoxo/CSC6021-Restaurant-Manager", ACCENT),
-            ("YouTube demo", "(link added after upload)", MUTED)):
+            ("YouTube demo", "youtu.be/C1WI-fDJqCs", ACCENT)):
         text(x3 + 26, iy, label, size=23, fill=INK, weight="700"); iy += 29
         text(x3 + 26, iy, value, size=20, fill=colour, family=MONO); iy += 36
 

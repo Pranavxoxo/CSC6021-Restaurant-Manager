@@ -7,7 +7,7 @@
 | Artifact | Link |
 |---|---|
 | GitHub repository | https://github.com/Pranavxoxo/CSC6021-Restaurant-Manager |
-| YouTube presentation and demonstration | _(added after upload)_ |
+| YouTube presentation and demonstration | https://youtu.be/C1WI-fDJqCs |
 | LinkedIn portfolio post | _(added after posting)_ |
 
 The three public artifacts cross-link to each other, as the brief requires: the
@@ -140,6 +140,9 @@ realistic demo set, or **menu 1** to enter records by hand.
 ---
 
 ## A guided tour
+
+Prefer to watch? The full walkthrough and live demonstration is on YouTube:
+**[Restaurant Table, Order & Kitchen Queue Manager — C++](https://youtu.be/C1WI-fDJqCs)**
 
 ### 1. See it run (about five minutes)
 

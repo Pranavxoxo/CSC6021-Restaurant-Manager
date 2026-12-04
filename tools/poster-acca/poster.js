@@ -406,7 +406,10 @@ y = para(x4, y, "PROPOSED, NOT IMPLEMENTED: a balanced tree index for range quer
 y += 0.15;
 y = heading(x4, y, "Project Repository");
 s.addText("github.com/Pranavxoxo/CSC6021-Restaurant-Manager",
-  { x: x4, y: y, w: CW, h: 0.55, fontSize: 21, bold: true, color: MAROO,
+  { x: x4, y: y, w: CW, h: 0.4, fontSize: 21, bold: true, color: MAROO,
+    fontFace: "Consolas", isTextBox: true, margin: 0 });
+s.addText("youtu.be/C1WI-fDJqCs      (walkthrough and demonstration)",
+  { x: x4, y: y + 0.4, w: CW, h: 0.4, fontSize: 19, bold: true, color: MAROO,
     fontFace: "Consolas", isTextBox: true, margin: 0 });
 // ---------------------------------------------------------------- footer
 s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 35.1, w: 46.4, h: 0.04,

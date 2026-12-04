@@ -261,6 +261,6 @@
 <text x="1620" y="2587" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="700" fill="#172030" text-anchor="start">GitHub</text>
 <text x="1620" y="2616" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="20" font-weight="400" fill="#1f5fa8" text-anchor="start">github.com/Pranavxoxo/CSC6021-Restaurant-Manager</text>
 <text x="1620" y="2652" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="23" font-weight="700" fill="#172030" text-anchor="start">YouTube demo</text>
-<text x="1620" y="2681" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="20" font-weight="400" fill="#50606f" text-anchor="start">(link added after upload)</text>
+<text x="1620" y="2681" font-family="'DejaVu Sans Mono',Menlo,Consolas,monospace" font-size="20" font-weight="400" fill="#1f5fa8" text-anchor="start">youtu.be/C1WI-fDJqCs</text>
 <line x1="90" y1="3300" x2="2294" y2="3300" stroke="#c3ccd6" stroke-width="1.5"/>
 <text x="90" y="3336" font-family="'DejaVu Sans','Helvetica Neue',Helvetica,Arial,sans-serif" font-size="22" font-weight="400" fill="#50606f" text-anchor="start">C++17, no STL containers for domain data   |   17 classes, 4 templated ADTs, ~5,600 lines</text></svg>
