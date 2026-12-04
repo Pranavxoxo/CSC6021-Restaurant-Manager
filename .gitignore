@@ -3,6 +3,13 @@ build/
 bin/
 *.o
 
+# compiled test binaries - rebuilt by `make tests`
+tests/ds_smoke
+tests/domain_smoke
+tests/workflow_smoke
+tests/restaurant_smoke
+tests/persistence_smoke
+
 # runtime data produced by the program
 data/*.csv
 data/*.log
