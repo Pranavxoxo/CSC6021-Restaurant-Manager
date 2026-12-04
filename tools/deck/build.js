@@ -651,8 +651,8 @@ s.addNotes("That is the project. The repository holds the full source, both UML 
 
 // ---------------------------------------------------------------- write
 (async () => {
-  await pres.writeFile({ fileName: "CSC6021-Restaurant-Manager.pptx" });
+  await pres.writeFile({ fileName: "Restaurant-Manager-Presentation.pptx" });
   const { applyTheme } = require("./apply_theme.js");
-  await applyTheme("CSC6021-Restaurant-Manager.pptx", THEME);
+  await applyTheme("Restaurant-Manager-Presentation.pptx", THEME);
   console.log("deck written and theme applied");
 })();

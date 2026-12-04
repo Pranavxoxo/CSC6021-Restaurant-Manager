@@ -1,12 +1,12 @@
 # Slide deck generator
 
-Regenerates `docs/CSC6021-Restaurant-Manager.pptx`.
+Regenerates `docs/Restaurant-Manager-Presentation.pptx`.
 
 ```bash
 cd tools/deck
 npm install pptxgenjs
 node build.js
-python3 qa.py CSC6021-Restaurant-Manager.pptx
+python3 qa.py Restaurant-Manager-Presentation.pptx
 ```
 
 - `theme.js` — the palette and fonts.

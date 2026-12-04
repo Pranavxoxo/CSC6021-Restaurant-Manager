@@ -70,7 +70,7 @@ be seen at once: [`01-architecture-uml.svg`](docs/diagrams/01-architecture-uml.s
 
 ### Slide deck
 
-[`docs/CSC6021-Restaurant-Manager.pptx`](docs/CSC6021-Restaurant-Manager.pptx) —
+[`docs/Restaurant-Manager-Presentation.pptx`](docs/Restaurant-Manager-Presentation.pptx) —
 twenty-seven slides, including ten walkthrough slides built from real captured program
 output. Every slide carries speaker notes. Regenerate with `tools/deck/build.js`
 (see [`tools/deck/README.md`](tools/deck/README.md)).
