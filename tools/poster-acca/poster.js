@@ -414,7 +414,7 @@ s.addText("youtu.be/C1WI-fDJqCs      (walkthrough and demonstration)",
 // ---------------------------------------------------------------- footer
 s.addShape(pres.shapes.RECTANGLE, { x: 0.8, y: 35.1, w: 46.4, h: 0.04,
   fill: { color: GREEN }, line: { color: GREEN }, objectName: "footRule" });
-s.addText("CSC-6021 Individual OOP Portfolio Project      ·      C++17, no Standard Library containers for domain data      ·      17 classes, 4 templated ADTs, ~5,600 lines, 149 tests",
+s.addText("CSC-6021 Individual OOP Portfolio Project      ·      C++17, no Standard Library containers for domain data      ·      20 classes, 4 templated ADTs, ~5,300 lines, 149 tests",
   { x: 0.8, y: 35.25, w: 46.4, h: 0.5, fontSize: 19, color: "CFE0F0", align: "center", isTextBox: true, margin: 0 });
 
 (async () => {

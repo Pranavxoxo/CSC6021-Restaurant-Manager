@@ -8,7 +8,7 @@
 |---|---|
 | GitHub repository | https://github.com/Pranavxoxo/CSC6021-Restaurant-Manager |
 | YouTube presentation and demonstration | https://youtu.be/C1WI-fDJqCs |
-| LinkedIn portfolio post | _(added after posting)_ |
+| LinkedIn portfolio post | https://lnkd.in/p/gTk5K8Da |
 
 The three public artifacts cross-link to each other, as the brief requires: the
 LinkedIn post links to GitHub and YouTube, this README links to YouTube and

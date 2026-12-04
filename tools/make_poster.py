@@ -341,7 +341,7 @@ def build():
 
     parts.append(f'<line x1="{MARGIN}" y1="{H-70}" x2="{W-MARGIN}" y2="{H-70}" stroke="{RULE}" stroke-width="1.5"/>')
     text(MARGIN, H - 34, "C++17, no STL containers for domain data   |   "
-                         "17 classes, 4 templated ADTs, ~5,600 lines", size=22, fill=MUTED)
+                         "20 classes, 4 templated ADTs, ~5,300 lines", size=22, fill=MUTED)
 
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" '
             f'height="{H}" font-family="{FONT}">' + "\n".join(parts) + "</svg>")
